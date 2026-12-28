@@ -1,0 +1,99 @@
+<!doctype html>
+<html data-theme="mocha" data-mode="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'" />
+    <title>Updraft meeting</title>
+    <!-- Colors, corners, shadows and fonts are the shared theme's variables (theme/). Always the dark Mocha look: this window floats over whatever is on screen. -->
+    <link rel="stylesheet" href="../theme/fonts.css" />
+    <link rel="stylesheet" href="../theme/tokens.css" />
+    <style>
+      html, body {
+        margin: 0;
+        height: 100%;
+        background: transparent;
+        overflow: hidden;
+        font: 13px/1.3 var(--font-ui);
+        color: var(--ink);
+        user-select: none;
+      }
+      body { display: flex; align-items: flex-end; justify-content: flex-end; padding: 4px; box-sizing: border-box; }
+      .card {
+        width: 100%;
+        background: color-mix(in srgb, var(--panel) 95%, transparent);
+        border: 1px solid var(--line-soft);
+        border-radius: var(--r-lg);
+        box-shadow: var(--shadow-2), var(--sheen);
+        box-sizing: border-box;
+      }
+      [hidden] { display: none !important; }
+      #prompt { padding: 14px 14px 12px; }
+      #prompt-title, .title { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+      .sub { color: var(--muted); font-size: 12px; margin-bottom: 10px; }
+      .buttons { display: flex; gap: 6px; }
+      button {
+        font: inherit;
+        color: inherit;
+        background: color-mix(in srgb, var(--surface) 50%, transparent);
+        border: none;
+        border-radius: var(--r-sm);
+        padding: 6px 10px;
+        cursor: pointer;
+      }
+      button:hover { background: var(--surface); }
+      button.primary { background: var(--err); color: var(--accent-ink); font-weight: 600; }
+      button.primary:hover { background: color-mix(in srgb, var(--err) 88%, var(--shade)); }
+      #ignore-app { margin-left: auto; color: var(--muted); }
+      #recording { display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 14px; }
+      #dot { width: 12px; height: 12px; border-radius: 50%; background: var(--err); flex: none; }
+      .rec-text { flex: 1; min-width: 0; }
+      .rec-label { font-weight: 600; }
+      #elapsed { font-variant-numeric: tabular-nums; color: var(--muted); margin-left: 6px; }
+      #warning { color: var(--warn); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      #stop { background: var(--err); color: var(--accent-ink); font-weight: 600; }
+      #info { padding: 12px 14px; }
+      #saved { display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 14px; }
+      #saved-text { flex: 1; min-width: 0; }
+      #open-meeting { background: var(--accent); color: var(--accent-ink); font-weight: 600; white-space: nowrap; }
+      #open-meeting:hover { background: var(--accent-hover); }
+      #mistake { padding: 14px 14px 12px; }
+      #mistake .buttons { justify-content: flex-end; }
+      #keep { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+      #keep:hover { background: var(--accent-hover); }
+    </style>
+  </head>
+  <body>
+    <div id="prompt" class="card" hidden>
+      <div id="prompt-title">Meeting started. Record it?</div>
+      <div class="sub">Records your mic and the computer's audio. Nothing starts unless you click Record.</div>
+      <div class="buttons">
+        <button id="record" class="primary">Record</button>
+        <button id="ignore">Ignore</button>
+        <button id="ignore-app">Ignore for this app</button>
+      </div>
+    </div>
+    <div id="recording" class="card" hidden>
+      <div id="dot"></div>
+      <div class="rec-text">
+        <div><span class="rec-label">Recording meeting</span><span id="elapsed">00:00:00</span></div>
+        <div id="warning" hidden></div>
+      </div>
+      <button id="notes" title="Open the meeting note">Notes</button>
+      <button id="stop">Stop</button>
+    </div>
+    <div id="info" class="card" hidden></div>
+    <div id="saved" class="card" hidden>
+      <span id="saved-text">Meeting saved. Transcribing on this PC...</span>
+      <button id="open-meeting">Open meeting</button>
+    </div>
+    <div id="mistake" class="card" role="alertdialog" aria-labelledby="mistake-title" hidden>
+      <div id="mistake-title" class="title">Started by mistake?</div>
+      <div class="sub" id="mistake-text">Only a few seconds were recorded. Keep this meeting, or throw it away.</div>
+      <div class="buttons">
+        <button id="discard">Discard</button>
+        <button id="keep">Keep</button>
+      </div>
+    </div>
+    <script type="module" src="../dist/renderer/meeting-bar/meeting-bar.js"></script>
+  </body>
+</html>

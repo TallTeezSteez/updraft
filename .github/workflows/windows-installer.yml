@@ -1,0 +1,93 @@
+# Builds the real Windows installer, checks nothing personal is inside it, and (by hand only) installs it on a clean
+# machine to check the new install starts empty and asks for its own Claude key. The installer isn't kept or published.
+#
+# Two jobs:
+# - "installer" runs on a GitHub Windows machine when the installer scripts change. It builds and checks the installer
+#   but doesn't install it. 7-Zip comes with GitHub's Windows machines.
+# - "fresh-install" installs it on a clean GitHub machine. That costs money, so it only runs when started by hand
+#   (Actions > Windows installer > Run workflow, with "fresh install" ticked).
+name: Windows installer
+
+on:
+  push:
+    paths:
+      - 'scripts/package.mjs'
+      - 'scripts/check-installer.mjs'
+      - 'scripts/check-fresh-install.mjs'
+      - '.github/workflows/windows-installer.yml'
+  workflow_dispatch:
+    inputs:
+      fresh_install:
+        description: 'Also install it on a clean GitHub machine (costs GitHub minutes)'
+        type: boolean
+        default: false
+
+concurrency:
+  group: windows-installer-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  installer:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: node node_modules/electron/install.js
+      - name: Build the installer (this also checks the unpacked app)
+        run: npm run dist
+      - name: The real speech engine answers only behind its secret path
+        shell: powershell
+        run: |
+          $env:UPDRAFT_WHISPER_TEST = '1'
+          $env:UPDRAFT_WHISPER_DIR = "$PWD\build\whisper-download"
+          node --test --test-reporter=spec dist/test/whisper-lock.test.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Check what's inside the installer itself (never installed on the check machine)
+        shell: powershell
+        run: |
+          $sevenZip = (Get-Command 7z -ErrorAction SilentlyContinue).Source
+          if (-not $sevenZip) {
+            # The runner may see a different Program Files folder, so try the usual spots.
+            $sevenZip = @("$env:ProgramW6432\7-Zip\7z.exe", "$env:ProgramFiles\7-Zip\7z.exe", 'C:\Program Files\7-Zip\7z.exe') |
+              Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
+          }
+          if (-not $sevenZip) {
+            Write-Host "whoami: $(whoami); ProgramFiles: $env:ProgramFiles; ProgramW6432: $env:ProgramW6432"
+            Write-Host "7-Zip folder visible: $(Test-Path 'C:\Program Files\7-Zip'); listing:"
+            Get-ChildItem 'C:\Program Files' -ErrorAction SilentlyContinue | Select-Object -First 40 -ExpandProperty Name
+            throw '7-Zip is needed on this PC to look inside the installer.'
+          }
+          $setup = (Get-ChildItem release\Updraft-Setup-*.exe).FullName
+          & $sevenZip x $setup -oinstaller-outer -y | Out-Null
+          & $sevenZip x (Get-ChildItem installer-outer -Recurse -Filter 'app-64.7z').FullName -oinstaller-app -y | Out-Null
+          node scripts/check-installer.mjs installer-app
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+  fresh-install:
+    if: github.event_name == 'workflow_dispatch' && inputs.fresh_install
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: node node_modules/electron/install.js
+      - name: Build the installer
+        run: npm run dist
+      - name: Install it on this clean machine, and check the new install
+        shell: pwsh
+        run: |
+          $setup = (Get-ChildItem release\Updraft-Setup-*.exe).FullName
+          Start-Process -FilePath $setup -ArgumentList '/S' -Wait
+          node scripts/check-fresh-install.mjs "$env:LOCALAPPDATA\Programs\Updraft\Updraft.exe"

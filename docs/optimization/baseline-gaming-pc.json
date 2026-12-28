@@ -1,0 +1,184 @@
+{
+  "format": "updraft-bench",
+  "version": 1,
+  "label": "baseline-provisional",
+  "at": "2026-11-07T00:01:45.180Z",
+  "machine": {
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) i9-14900K",
+    "cores": 32,
+    "memoryGb": 32
+  },
+  "engine": {
+    "name": "whisper.cpp (cuda, ggml-large-v3-turbo-q5_0.bin, voice detection)",
+    "model": "large-v3-turbo-q5_0",
+    "language": "en",
+    "threads": 4,
+    "dictionaryWords": 1,
+    "replacements": 0,
+    "startMs": 802
+  },
+  "overrides": {},
+  "median": {
+    "samples": 12,
+    "words": 315,
+    "wordErrors": 1,
+    "werPoints": 0.32,
+    "nameMisses": 0,
+    "numberMisses": 0,
+    "punctuationErrors": 6,
+    "failedSamples": 0,
+    "p50Ms": 89,
+    "p95Ms": 115,
+    "silentClipFailures": 0,
+    "byMic": {
+      "Extra clips": {
+        "samples": 12,
+        "wer": 0.32,
+        "nameMisses": 0,
+        "numberMisses": 0,
+        "punctuationErrors": 6,
+        "p50Ms": 89,
+        "p95Ms": 115
+      }
+    },
+    "byPlace": {
+      "Extra clips": {
+        "samples": 12,
+        "wer": 0.32,
+        "nameMisses": 0,
+        "numberMisses": 0,
+        "punctuationErrors": 6,
+        "p50Ms": 89,
+        "p95Ms": 115
+      }
+    },
+    "byCategory": {
+      "sentences": {
+        "samples": 12,
+        "wer": 0.32,
+        "nameMisses": 0,
+        "numberMisses": 0,
+        "punctuationErrors": 6,
+        "p50Ms": 89,
+        "p95Ms": 115
+      }
+    },
+    "silence": {
+      "clips": 6,
+      "failed": [],
+      "errors": []
+    }
+  },
+  "runs": [
+    {
+      "samples": 12,
+      "words": 315,
+      "wordErrors": 1,
+      "werPoints": 0.32,
+      "nameMisses": 0,
+      "numberMisses": 0,
+      "punctuationErrors": 6,
+      "failedSamples": 0,
+      "p50Ms": 88,
+      "p95Ms": 131,
+      "silentClipFailures": 0
+    },
+    {
+      "samples": 12,
+      "words": 315,
+      "wordErrors": 1,
+      "werPoints": 0.32,
+      "nameMisses": 0,
+      "numberMisses": 0,
+      "punctuationErrors": 6,
+      "failedSamples": 0,
+      "p50Ms": 90,
+      "p95Ms": 114,
+      "silentClipFailures": 0
+    },
+    {
+      "samples": 12,
+      "words": 315,
+      "wordErrors": 1,
+      "werPoints": 0.32,
+      "nameMisses": 0,
+      "numberMisses": 0,
+      "punctuationErrors": 6,
+      "failedSamples": 0,
+      "p50Ms": 89,
+      "p95Ms": 115,
+      "silentClipFailures": 0
+    }
+  ],
+  "spread": {
+    "werPoints": 0,
+    "p50Ms": 2,
+    "p95Ms": 17
+  },
+  "field": {
+    "days": 14,
+    "summary": {
+      "dictations": 0,
+      "byOutcome": {},
+      "engines": {},
+      "stages": {
+        "keyDownToMicMs": {
+          "n": 0,
+          "p50": 0,
+          "p95": 0
+        },
+        "recordMs": {
+          "n": 0,
+          "p50": 0,
+          "p95": 0
+        },
+        "recorderStopMs": {
+          "n": 0,
+          "p50": 0,
+          "p95": 0
+        },
+        "wavEncodeMs": {
+          "n": 0,
+          "p50": 0,
+          "p95": 0
+        },
+        "transcribeMs": {
+          "n": 0,
+          "p50": 0,
+          "p95": 0
+        },
+        "cleanupMs": {
+          "n": 0,
+          "p50": 0,
+          "p95": 0
+        },
+        "transformMs": {
+          "n": 0,
+          "p50": 0,
+          "p95": 0
+        },
+        "pasteMs": {
+          "n": 0,
+          "p50": 0,
+          "p95": 0
+        },
+        "releaseToDoneMs": {
+          "n": 0,
+          "p50": 0,
+          "p95": 0
+        },
+        "releaseToTextMsEstimate": {
+          "n": 0,
+          "p50": 0,
+          "p95": 0
+        }
+      },
+      "words": {
+        "total": 0,
+        "p50": 0
+      }
+    }
+  }
+}

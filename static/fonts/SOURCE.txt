@@ -1,0 +1,13 @@
+IBM Plex fonts bundled with Updraft (no network access at run time).
+
+Source: IBM's official IBM Plex releases (github.com/IBM/plex), taken from the
+npm packages IBM publishes from that repository:
+  @ibm/plex-sans 1.1.0  ->  fonts/complete/woff2/IBMPlexSans-Regular.woff2
+                            fonts/complete/woff2/IBMPlexSans-Medium.woff2
+                            fonts/complete/woff2/IBMPlexSans-SemiBold.woff2
+  @ibm/plex-mono 2.5.0  ->  fonts/complete/woff2/IBMPlexMono-Medium.woff2
+
+License: SIL Open Font License 1.1, see OFL.txt (identical in both packages).
+
+Since the shared theme (Nov 2026) the four .woff2 files ship in theme/fonts/ (same files, same hashes), loaded by
+theme/fonts.css. This folder keeps the license (OFL.txt), which About > Credits opens.

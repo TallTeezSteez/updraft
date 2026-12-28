@@ -1,0 +1,27 @@
+[package]
+name = "live-engine"
+version = "0.1.0"
+edition = "2021"
+description = "Live dictation preview: NVIDIA Nemotron Speech Streaming through ONNX Runtime (parakeet-rs), CUDA or CPU."
+license = "MIT"
+publish = false
+
+[dependencies]
+# MIT OR Apache-2.0. Its ONNX Runtime comes from the `ort` crate (MIT OR Apache-2.0), statically linked;
+# the CUDA build needs NVIDIA's CUDA 13 + cuDNN 9 runtime DLLs at run time (not shipped in this repo).
+# "sortformer": NVIDIA Nemotron-3 Diarization (Sortformer v3) for automatic speaker labels (--diarize).
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+
+[target.'cfg(windows)'.dependencies]
+parakeet-rs = { version = "=0.5.0", features = ["cuda", "sortformer"] }
+windows-sys = { version = "0.59", features = ["Win32_System_LibraryLoader"] }
+
+# No NVIDIA GPU on a Mac, so no CUDA: it runs on the CPU.
+[target.'cfg(not(windows))'.dependencies]
+parakeet-rs = { version = "=0.5.0", features = ["sortformer"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 4

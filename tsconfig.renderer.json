@@ -1,0 +1,16 @@
+{
+  // Browser-side code (renderer pages and audio worklets), emitted as ES modules.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM"],
+    "rootDir": "src",
+    "outDir": "dist/renderer",
+    "strict": true,
+    "skipLibCheck": true,
+    "sourceMap": true,
+    "verbatimModuleSyntax": true
+  },
+  "include": ["src/recorder", "src/overlay", "src/app", "src/meeting-recorder", "src/meeting-bar", "src/picker", "src/gpu-warm", "src/voice-capture", "src/shared"]
+}

@@ -1,0 +1,191 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'" />
+    <title>Updraft pill</title>
+    <style>
+      :root {
+        --bg: rgba(20, 22, 30, 0.94);
+        --fg: #f4f4f5;
+        --muted: #a1a1aa;
+        --rec: #f4566a;
+        --busy: #60a5fa;
+        --ok: #34d399;
+        --warn: #fbbf24;
+        --hover: rgba(255, 255, 255, 0.16);
+      }
+      html, body {
+        margin: 0;
+        background: transparent;
+        overflow: hidden;
+        font: 13px/1.2 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+        user-select: none;
+      }
+      [hidden] { display: none !important; }
+      /* The window is sized to #pill exactly (the main process is told its size), so nothing around it takes clicks. */
+      #pill {
+        display: inline-flex;
+        align-items: center;
+        width: max-content;
+        height: 46px;
+        box-sizing: border-box;
+        padding: 3px;
+        border-radius: 23px;
+        background: var(--bg);
+        color: var(--fg);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+        opacity: 0;
+        transition: opacity 120ms ease;
+      }
+      #pill.visible { opacity: 1; }
+      button {
+        font: inherit;
+        color: inherit;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+      }
+      .idle { display: flex; align-items: center; gap: 2px; }
+      .iconbtn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 40px;
+        border-radius: 20px;
+      }
+      .iconbtn:hover, .iconbtn.on { background: var(--hover); }
+      .iconbtn.on svg { color: var(--rec); }
+      svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+      .status {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: 40px;
+        max-width: 420px;
+        padding: 0 15px 0 13px;
+        border-radius: 20px;
+      }
+      button.status:hover { background: rgba(255, 255, 255, 0.1); }
+      #dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--rec); }
+      #pill[data-kind="listening"] #dot { animation: pulse 1.2s ease-in-out infinite; }
+      #pill[data-kind="transcribing"] #dot,
+      #pill[data-kind="polishing"] #dot { background: var(--busy); animation: pulse 0.7s ease-in-out infinite; }
+      #pill[data-kind="done"] #dot { background: var(--ok); }
+      #pill[data-kind="info"] #dot,
+      #pill[data-kind="error"] #dot { background: var(--warn); }
+      #bars { display: none; align-items: center; gap: 3px; height: 20px; }
+      #pill[data-kind="listening"] #bars { display: flex; }
+      #bars span { width: 3px; height: 3px; border-radius: 2px; background: var(--fg); transition: height 80ms linear; }
+      #text { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-width: 340px; }
+      #pill[data-kind="listening"] #text { color: #e4e4e7; }
+      @keyframes pulse { 50% { opacity: 0.35; } }
+      /* Hold Space to mute: a still, grey dot and dim bars while Space is held. */
+      #pill.muted #dot { background: var(--muted); animation: none; }
+      #pill.muted #bars { opacity: 0.35; }
+      #slim.muted { opacity: 0.5; }
+
+
+      /* Slim pill (a setting). The window has one fixed size per state, and the 46 x 7 line is on the same screen pixels
+         in all of them: at the bottom of the wave and text windows, and 33 px above the bottom of the idle window (the
+         only window taller than 56 px), which leaves room for the hover pill to grow up AND down around the line and
+         for its whole shadow. The line IS the closed pill (and the closed wave): one shape that morphs in width, height
+         and corners, so its border stays crisp and it never fades out (no blink when it closes). */
+      #slim { display: none; }
+      body.slim { height: 100vh; display: flex; justify-content: center; align-items: flex-end; }
+      body.slim #slim { display: block; position: absolute; inset: 0; --lb: 0px; --ease: cubic-bezier(.2,.9,.25,1); }
+      @media (min-height: 56px) { body.slim #slim { --lb: 33px; } }
+      body.slim[data-kind="idle"] #pill, body.slim[data-kind="listening"] #pill,
+      body.slim[data-kind="transcribing"] #pill, body.slim[data-kind="polishing"] #pill { display: none; }
+      body.slim:not([data-kind="idle"]):not([data-kind="listening"]):not([data-kind="transcribing"]):not([data-kind="polishing"]) #slim { display: none; }
+      /* Between dictations the line and hover pill show; while dictating, the wave (both start as the same line). */
+      body.slim:not([data-kind="idle"]) #notch-row { visibility: hidden; }
+      body.slim[data-kind="idle"] #wave-row { visibility: hidden; }
+      /* Each shape sits in a full-width row whose bottom is the line's bottom, centred by flex: nothing is positioned
+         from the window's size, so a window change never moves or animates a shape. */
+      .slim-row { position: absolute; left: 0; right: 0; bottom: var(--lb); display: flex; justify-content: center; pointer-events: none; }
+      #notch-row { height: 7px; align-items: flex-start; }
+      #wave-row { height: 20px; align-items: flex-end; }
+      .slim-part {
+        flex: none;
+        box-sizing: border-box;
+        display: flex; align-items: center; justify-content: center;
+        overflow: hidden;
+        width: 46px; height: 7px; border-radius: 4px;
+        background: #0e0f12;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        pointer-events: none;
+      }
+      /* Hover (notch.dc.html): 46 x 7 -> 112 x 30, 11 px up and 12 px down, in 0.32 s. */
+      #notch { margin-top: 0; transition: width .32s var(--ease), height .32s var(--ease), margin-top .32s var(--ease), border-radius .32s var(--ease), box-shadow .32s ease; }
+      #slim.open #notch { width: 112px; height: 30px; margin-top: -11px; border-radius: 15px; box-shadow: 0 5px 16px rgba(0, 0, 0, 0.4); pointer-events: auto; }
+      /* The buttons sit in their own layer over the pill, centred in the row (which never changes size), so they never
+         move while the pill grows; inside the growing pill they were re-centred on half pixels every frame and
+         shook. They fade in once the pill has room (0.12 s after 0.1 s) and fade out at once. */
+      #notch-row .in { position: absolute; left: 0; right: 0; top: -8px; height: 24px; display: flex; justify-content: center; align-items: center; pointer-events: none; opacity: 0; transition: opacity .12s ease; }
+      #slim.open #notch-row .in { opacity: 1; transition-delay: .1s; }
+      #slim.open #notch-row .in .nb { pointer-events: auto; }
+      /* Dictating (dictating.dc.html): 46 x 7 -> 78 x 20 from the line's bottom edge, in 0.32 s; the bars fade in. */
+      #wave { cursor: pointer; transition: width .32s var(--ease), height .32s var(--ease), border-radius .32s var(--ease), box-shadow .32s ease; }
+      #slim.talk #wave { width: 78px; height: 20px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); pointer-events: auto; }
+      .nb { flex: none; width: 34px; height: 24px; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; padding: 0; color: #e6e7ea; }
+      .nb:hover, .nb.on { background: rgba(255, 255, 255, 0.12); }
+      .nb.on svg { color: var(--rec); }
+      .nb svg { width: 15px; height: 15px; stroke-width: 1.9; }
+      #wave-bars { flex: none; display: flex; align-items: center; gap: 2px; height: 14px; opacity: 0; transform: scale(.6); transition: opacity .18s ease, transform .32s var(--ease); }
+      #slim.talk #wave-bars { opacity: 1; transform: none; transition-delay: .08s; }
+      /* Each bar is 14 px tall and scaled down; 2 px when quiet. */
+      #wave-bars i { display: block; width: 2px; height: 14px; border-radius: 1px; background: #f2f3f5; transform: scaleY(0.142857); }
+      /* Key release until the text is in (transcribing, polishing): the wave stays open, flat and dimmed, and doesn't
+         change shape: no transition, no level updates, no resize (Dictation Guard). */
+      #slim.busy, #slim.busy * { transition: none !important; animation: none !important; }
+      #slim.busy #wave { cursor: default; }
+      #slim.busy #wave-bars i { opacity: 0.5; }
+      /* The one thing that moves then: the flat bars pulse gently, like today's pill's dot (0.7 s, opacity only).
+         A frozen pill made speech-to-text ~10 ms slower (the GPU idles down); this steady pulse removed the gap.
+         Off with reduced motion, like today's dot. */
+      @media (prefers-reduced-motion: no-preference) {
+        #slim.busy.pulse #wave-bars i { animation: slim-pulse 0.7s ease-in-out infinite !important; }
+      }
+      @keyframes slim-pulse { 0%, 100% { opacity: 0.9; } 50% { opacity: 0.3; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+    </style>
+  </head>
+  <body>
+    <div id="pill" data-kind="idle">
+      <div class="idle" id="idle">
+        <button id="mic" class="iconbtn" aria-label="Start hands-free dictation">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg>
+        </button>
+        <button id="meeting" class="iconbtn" aria-label="Start a meeting">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="3.2" fill="currentColor"></circle></svg>
+        </button>
+      </div>
+      <button id="status" class="status" hidden>
+        <span id="dot"></span>
+        <span id="bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span id="text"></span>
+      </button>
+    </div>
+    <div id="slim" aria-label="Updraft">
+      <div id="notch-row" class="slim-row">
+        <div id="notch" class="slim-part"></div>
+        <div class="in">
+          <button id="s-mic" class="nb" aria-label="Start hands-free dictation">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg>
+          </button>
+          <button id="s-meeting" class="nb" aria-label="Start a meeting">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="3.2" fill="currentColor"></circle></svg>
+          </button>
+        </div>
+      </div>
+      <div id="wave-row" class="slim-row">
+        <div id="wave" class="slim-part" role="button">
+          <span id="wave-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="../dist/renderer/overlay/overlay.js"></script>
+  </body>
+</html>

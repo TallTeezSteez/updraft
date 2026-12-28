@@ -1,0 +1,35 @@
+node_modules/
+dist/
+helper/target/
+live-engine/target/
+build/
+/release/
+recordings/
+# Exception: the Recordings tab's code (no audio or video in it).
+!src/main/recordings/
+*.log
+.env
+.env.*
+*.wav
+*.pcm
+*.bin
+.DS_Store
+release-test/
+*.dmg
+*.p12
+*.keychain-db
+.updraft-signing/
+
+# Claude Code experiment copies and per-run handoff reports (local only)
+.claude/worktrees/
+.claude/runs/
+
+# Bench: worst-miss files hold words from Voice Test recordings; never commit them
+*.local-worst.json
+
+# Python (training/)
+__pycache__/
+*.pyc
+.venv-train/
+training/whisper.cpp/
+training/whisper-openai/

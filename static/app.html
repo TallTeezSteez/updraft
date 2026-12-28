@@ -1,0 +1,1425 @@
+<!doctype html>
+<html lang="en" data-theme="mocha" data-mode="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src updraft-rec:" />
+    <title>Updraft</title>
+    <!-- The shared theme (theme/, master copy in the Drift repo) loads first; app.css holds only Updraft's own parts. -->
+    <link rel="stylesheet" href="../theme/fonts.css" />
+    <link rel="stylesheet" href="../theme/theme.css" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="titlebar">
+        <button id="toggle-side" class="iconbtn" aria-label="Show or hide the sidebar" title="Show or hide the sidebar">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M9 4v16"></path></svg>
+        </button>
+        <div class="spacer"></div>
+        <button id="flip-theme" class="iconbtn" aria-label="Switch between light and dark" title="Switch between light and dark">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"></path></svg>
+        </button>
+        <div class="controls-gap" aria-hidden="true"></div>
+      </header>
+
+      <div class="body">
+        <nav class="side" aria-label="Main">
+          <div class="brand">
+            <svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="0.4" y="0.4" width="23.2" height="23.2" rx="5.5" fill="#1e1e2e" stroke="#313244" stroke-width="0.8"/><path d="M6.48 20.40 L6.58 20.13 L6.67 19.85 L6.74 19.57 L6.81 19.29 L6.86 19.01 L6.90 18.72 L6.93 18.43 L6.96 18.14 L6.97 17.85 L6.98 17.56 L6.98 17.27 L6.98 16.98 L6.96 16.68 L6.95 16.39 L6.93 16.10 L6.91 15.82 L6.88 15.53 L6.85 15.24 L6.82 14.96 L6.79 14.68 L6.77 14.41 L6.74 14.14 L6.71 13.87 L6.69 13.61 L6.67 13.35 L6.65 13.10 L6.64 12.85 L6.63 12.61 L6.63 12.38 L6.63 12.15 L6.64 11.93 L6.66 11.71 L6.69 11.51 L6.73 11.31 L6.78 11.12 L6.84 10.94 L6.91 10.77 L6.99 10.61 L7.09 10.46 L7.20 10.32 L12.00 4.80 M12.00 20.88 L11.90 20.57 L11.82 20.26 L11.75 19.95 L11.69 19.63 L11.65 19.32 L11.61 18.99 L11.59 18.67 L11.59 18.34 L11.59 18.01 L11.60 17.68 L11.61 17.35 L11.64 17.01 L11.67 16.67 L11.71 16.32 L11.75 15.97 L11.79 15.62 L11.84 15.27 L11.89 14.91 L11.95 14.55 L12.00 14.19 L12.05 13.82 L12.11 13.45 L12.16 13.08 L12.21 12.71 L12.25 12.33 L12.29 11.95 L12.33 11.56 L12.36 11.17 L12.39 10.78 L12.40 10.38 L12.41 9.98 L12.41 9.58 L12.41 9.18 L12.39 8.77 L12.35 8.36 L12.31 7.94 L12.25 7.52 L12.18 7.10 L12.10 6.67 L12.00 6.24 M17.52 20.40 L17.42 20.13 L17.33 19.85 L17.26 19.57 L17.19 19.29 L17.14 19.01 L17.10 18.72 L17.07 18.43 L17.04 18.14 L17.03 17.85 L17.02 17.56 L17.02 17.27 L17.02 16.98 L17.04 16.68 L17.05 16.39 L17.07 16.10 L17.09 15.82 L17.12 15.53 L17.15 15.24 L17.18 14.96 L17.21 14.68 L17.23 14.41 L17.26 14.14 L17.29 13.87 L17.31 13.61 L17.33 13.35 L17.35 13.10 L17.36 12.85 L17.37 12.61 L17.37 12.38 L17.37 12.15 L17.36 11.93 L17.34 11.71 L17.31 11.51 L17.27 11.31 L17.22 11.12 L17.16 10.94 L17.09 10.77 L17.01 10.61 L16.91 10.46 L16.80 10.32 L12.00 4.80" fill="none" stroke="#cba6f7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Updraft</span>
+          </div>
+          <div class="navlist">
+            <!-- Voice holds several pages, shown as tabs at the top. Screenshots and screen recording were removed Nov 18, 2026. -->
+            <button class="nav navbtn" data-page="home" data-key="1" aria-label="Home" title="Home (Ctrl+1)">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"></path></svg><span>Home</span>
+            </button>
+            <button class="nav navbtn" data-page="meetings" data-key="2" aria-label="Meetings" title="Meetings (Ctrl+2)">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="3.2" fill="currentColor"></circle></svg><span>Meetings</span>
+            </button>
+            <!-- Hidden once its notes moved to Drift's Inbox (Drift's Quick note replaces it). -->
+            <button class="nav navbtn" data-page="scratchpad" id="nav-scratchpad" data-key="3" aria-label="Scratchpad" title="Scratchpad (Ctrl+3)">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6z"></path><path d="M9 9h6M9 13h6M9 17h3"></path></svg><span>Scratchpad</span>
+            </button>
+            <button class="nav navbtn" data-page="clipboard" data-key="4" aria-label="Clipboard" title="Clipboard (Ctrl+4)">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 4h6v3H9z"></path><path d="M9 12h6M9 16h4"></path></svg><span>Clipboard</span>
+            </button>
+            <button class="nav navbtn" data-group="voice" data-key="5" aria-label="Voice" title="Voice: dictionary, snippets, style, transforms, insights (Ctrl+5)">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h13v16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"></path><path d="M4 17a2 2 0 0 1 2-2h13"></path><path d="M9 8h6"></path></svg><span>Voice</span>
+            </button>
+          </div>
+          <section id="setup-card" class="setup" aria-label="Finish setup" hidden></section>
+          <div class="sidefoot">
+            <button id="open-settings" class="nav navbtn" aria-label="Settings" title="Settings (Ctrl+9)">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h9M18 7h1M5 17h1M10 17h9"></path><circle cx="16" cy="7" r="2"></circle><circle cx="8" cy="17" r="2"></circle></svg><span>Settings</span><span id="imp-dot" class="navdot" title="Improvement has something new" hidden></span>
+            </button>
+          </div>
+        </nav>
+
+        <main class="content">
+          <!-- Tabs for the Voice page group: src/app/nav-groups.ts. -->
+          <div class="tabs subtabs" data-group="voice" role="tablist" aria-label="Voice" hidden>
+            <button class="tab" data-page="dictionary" role="tab">Dictionary</button>
+            <button class="tab" data-page="snippets" role="tab">Snippets</button>
+            <button class="tab" data-page="style" role="tab">Style</button>
+            <button class="tab" data-page="transforms" role="tab">Transforms</button>
+            <button class="tab" data-page="insights" role="tab">Insights</button>
+          </div>
+          <!-- Home -->
+          <section class="page" data-page="home" aria-label="Home" hidden>
+            <div class="headrow"><h1>Hold <kbd id="home-hotkey"></kbd> and talk</h1></div>
+            <div id="home-tiles" class="checks" hidden></div>
+            <div class="homecols">
+              <div class="stack" id="home-main">
+                <div id="home-recbar" class="recbar" role="status" hidden>
+                  <span><span class="recdot"></span>Recording a meeting</span>
+                  <span class="actions"><button id="home-rec-note" class="btn small">Meeting note</button><button id="home-rec-stop" class="btn small">Stop</button></span>
+                </div>
+                <section id="home-history" aria-label="Your dictations" hidden>
+                  <h2 class="section">Your dictations</h2>
+                  <label class="searchbox">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+                    <input id="history-search" type="search" aria-label="Search your dictations" placeholder="Search what you said" />
+                  </label>
+                  <p id="history-unreadable" class="hint" hidden></p>
+                  <div id="history-list"></div>
+                  <div id="history-empty" class="card empty" hidden><strong>Nothing to show</strong><span id="history-empty-text"></span></div>
+                  <div id="history-off" class="card empty" hidden><strong>History is off</strong>Turn it on in <button id="history-off-settings" class="btn link">Settings → Privacy</button>.</div>
+                  <div id="history-unavailable" class="card empty" hidden><strong>History unavailable</strong>Windows secure storage isn't working, so dictations aren't saved.</div>
+                </section>
+              </div>
+              <div class="stack" id="home-side">
+                <aside id="home-improve" class="card reminder" aria-label="Monthly improvement check" hidden>
+                  <h2 class="section">Monthly improvement check</h2>
+                  <p id="home-improve-text" class="hint"></p>
+                  <div class="actions"><button id="home-improve-go" class="btn small primary">Open Improvement</button><button id="home-improve-later" class="btn small">Remind me later</button></div>
+                </aside>
+                <aside id="home-words" class="card" aria-label="Word counts" hidden>
+                  <h2 class="section">Your words</h2>
+                  <div class="stat"><b id="words-today">0</b><span class="meta">today</span></div>
+                  <div class="stat"><b id="words-week">0</b><span class="meta">this week</span></div>
+                </aside>
+                <section aria-label="Latest meetings">
+                  <div class="headrow tight"><h2 class="section">Latest meetings</h2><button id="home-see-all" class="btn link">See all</button></div>
+                  <div id="home-meetings" class="list"></div>
+                  <div id="home-meetings-empty" class="card empty" hidden><strong>No meetings yet</strong><span id="home-meetings-empty-text"></span></div>
+                </section>
+              </div>
+            </div>
+          </section>
+
+          <!-- Meetings -->
+          <section class="page wide meetings-page" data-page="meetings" aria-label="Meetings" hidden>
+            <div id="meetgrid" class="meetgrid">
+              <div class="meetmain">
+                <div class="headrow">
+                  <h1>Meetings</h1>
+                  <div class="actions">
+                    <button class="btn" id="phone-open">Phone upload</button>
+                    <button class="btn" id="import-file">Import</button>
+                    <button id="toggle" class="btn primary">Record</button>
+                  </div>
+                </div>
+
+                <div id="meet-recbar" class="recbar" role="status" hidden>
+                  <span><span class="recdot"></span><span id="rec-status">Recording</span></span>
+                  <span id="rec-warning" class="hint" hidden></span>
+                  <button id="meet-rec-note" class="btn small">Meeting note</button>
+                </div>
+
+                <section id="phone" class="card" aria-label="Phone upload" hidden>
+                  <div class="phone-grid">
+                    <div id="qr"></div>
+                    <div>
+                      <div class="phone-title">Send a recording from your iPhone</div>
+                      <ol class="hint">
+                        <li>Put your iPhone on the same Wi-Fi as this PC.</li>
+                        <li>Point the iPhone camera at this code and tap the link.</li>
+                        <li>Safari warns that the connection isn't private. That's expected: this computer made its own certificate to encrypt the transfer. Tap <b>Show Details</b>, then <b>visit this website</b>, and confirm. Only do this on Wi-Fi you trust.</li>
+                        <li>On the page that opens, choose the recording. It's sent straight to this PC; nothing goes to the cloud.</li>
+                      </ol>
+                      <div class="hint" data-mac="If your Mac asks whether Updraft can find devices on your local network, click Allow.">If Windows asks whether to allow Updraft on networks, allow <b>Private networks</b>.</div>
+                      <div id="phone-url" class="url"></div>
+                      <div id="phone-other" class="hint"></div>
+                      <div id="phone-status"></div>
+                      <div id="phone-error"></div>
+                      <button class="btn" id="phone-close">Close</button>
+                    </div>
+                  </div>
+                </section>
+                <p id="phone-message" class="hint" hidden></p>
+
+                <section id="job" class="card" aria-label="Processing" hidden>
+                  <div id="job-title"></div>
+                  <div class="progress"><i id="job-bar"></i></div>
+                  <div id="job-detail" class="hint"></div>
+                </section>
+
+                <section class="card" aria-label="Today">
+                  <h2 class="section">Today</h2>
+                  <strong id="today-title">Updraft will ask when a meeting starts</strong>
+                  <div id="today-text" class="meta"></div>
+                </section>
+
+                <div class="tabs" role="tablist" aria-label="Meetings view">
+                  <button id="tab-past" class="tab on" role="tab" aria-selected="true">Past notes</button>
+                  <button id="tab-groups" class="tab" role="tab" aria-selected="false">Folders</button>
+                </div>
+
+                <div id="past-view">
+                  <label class="searchbox">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+                    <input id="meetings-search" type="search" aria-label="Search meetings" placeholder="Search meetings" />
+                  </label>
+                  <div id="group-filter" class="filterchip" hidden>
+                    <span id="group-filter-name"></span>
+                    <button id="group-filter-clear" class="iconbtn" aria-label="Show all meetings">
+                      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+                    </button>
+                  </div>
+                  <div id="list" class="list"></div>
+                  <div id="empty" class="card empty" hidden><strong>No meetings here</strong><span id="empty-text">Record one, or import a recording.</span></div>
+                </div>
+
+                <div id="groups-view" hidden>
+                  <div id="groups" class="list"></div>
+                  <div id="groups-empty" class="card empty" hidden><strong>No folders yet</strong>Group meetings by job, team, or project. Open a meeting and pick a folder for it.</div>
+                </div>
+
+                <div class="meetfoot">
+                  <span class="meta">Saved on this PC in <span id="folder"></span></span>
+                  <button id="open-folder" class="btn link">Open folder</button>
+                  <button id="settings" class="btn link">Settings</button>
+                  <div id="folder-warning" class="status err" hidden></div>
+                </div>
+              </div>
+
+              <aside id="meetside" class="meetside" aria-label="Meeting details" hidden>
+                <div class="sidehead">
+                  <div><h2 id="side-title"></h2><span id="side-meta" class="meta"></span></div>
+                  <button id="side-close" class="iconbtn" aria-label="Close meeting details">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+                  </button>
+                </div>
+                <div id="side-status" class="sidestatus" hidden></div>
+                <div class="actions side-actions">
+                  <button id="side-rename" class="btn small">Rename</button>
+                  <button id="side-copy" class="btn small">Copy</button>
+                  <button id="side-delete" class="btn small">Delete</button>
+                  <button id="side-folder" class="btn small">Show in folder</button>
+                  <button id="side-note" class="btn small">Meeting note</button>
+                  <button id="side-notewin" class="btn small" title="The meeting note window used while recording: My notes, Transcript, Summary and Ask anything">Open in note window</button>
+                </div>
+                <div class="groupset">
+                  <label for="side-group">Folder</label>
+                  <select id="side-group"></select>
+                </div>
+                <div class="tabs" role="tablist" aria-label="Meeting text">
+                  <button id="side-tab-notes" class="tab on" role="tab" aria-selected="true">Notes</button>
+                  <button id="side-tab-transcript" class="tab" role="tab" aria-selected="false">Transcript</button>
+                  <button id="side-tab-emails" class="tab" role="tab" aria-selected="false" hidden>Emails</button>
+                </div>
+                <article id="side-doc" class="doc" tabindex="0"></article>
+              </aside>
+            </div>
+
+
+          </section>
+
+          <!-- Insights -->
+          <section class="page" data-page="insights" aria-label="Insights" hidden>
+            <div class="headrow"><div><h1>Insights</h1><span class="meta">Counted on this PC. Nothing is sent anywhere.</span></div></div>
+            <div class="tabs" role="tablist" aria-label="Insights">
+              <button class="tab on" data-ins-tab="usage" role="tab" aria-selected="true">Your usage</button>
+              <button class="tab" data-ins-tab="voice" role="tab" aria-selected="false">Your voice</button>
+            </div>
+            <div id="ins-off" class="card empty" hidden><strong>Insights are off</strong>They're counted from the dictations Updraft keeps. Turn on Keep dictation history in <button id="ins-privacy" class="btn link">Settings → Privacy</button>.</div>
+            <div id="ins-usage">
+              <div class="statgrid">
+                <div class="card"><div id="ins-wpm" class="bignum">0</div><span class="lbl">Words per minute</span><span id="ins-wpm-detail" class="meta"></span></div>
+                <div class="card"><div id="ins-fixes" class="bignum">0</div><span class="lbl">Fixes made</span><span id="ins-fixes-detail" class="meta"></span></div>
+                <div class="card"><div id="ins-total" class="bignum">0</div><span class="lbl">Total words</span><span id="ins-total-detail" class="meta"></span></div>
+              </div>
+              <div class="twocol">
+                <div class="card">
+                  <h2 class="section">Where you dictate</h2>
+                  <div id="ins-apps"></div>
+                  <p id="ins-apps-empty" class="meta" hidden>Dictate into a few apps to see this.</p>
+                </div>
+                <div class="card">
+                  <div class="headrow tight"><h2 id="ins-streak" class="section">No streak yet</h2><span id="ins-best" class="meta"></span></div>
+                  <div id="ins-heat" class="heat" role="img" aria-label="Days you dictated over the last 18 weeks"></div>
+                </div>
+              </div>
+            </div>
+            <div id="ins-voice" class="twocol" hidden>
+              <div class="card">
+                <h2 class="section">Words you use most</h2>
+                <div id="ins-words" class="wordchips"></div>
+                <p id="ins-words-empty" class="meta" hidden>From the dictations in your history. Dictate a little more to see this.</p>
+              </div>
+              <div class="card">
+                <h2 class="section">Filler words removed</h2>
+                <div id="ins-fillers" class="bignum">0</div>
+                <span class="meta">Things like "um" and "you know".</span>
+                <p id="ins-fillers-note" class="meta" hidden>Counted only when AI cleanup is on (Settings → Writing).</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Clipboard -->
+          <section class="page narrow" data-page="clipboard" aria-label="Clipboard" hidden>
+            <div class="headrow">
+              <h1>Clipboard</h1>
+              <div class="actions">
+                <button class="btn" id="clip-phone">Phone</button>
+                <button class="btn" id="clip-pause">Pause capture</button>
+                <button class="btn" id="clip-clear">Clear history</button>
+                <label class="inlineset switchrow" title="Adds a Send to Drift button to text and links. Drift saves them as highlights in Reading (it reads them through Connectors)."><span class="meta">Send to Drift</span><input id="clip-drift" type="checkbox" class="switch" aria-label="Show Send to Drift buttons" /></label>
+              </div>
+            </div>
+            <p class="hint">What you copy or cut in any app, kept on this PC only (apart from your dictations), and never sent to Claude or the cloud.
+              Press <kbd id="clip-hotkey" data-mac="Control+Option+C">Ctrl+Alt+C</kbd> anywhere for the quick picker.</p>
+            <div id="clip-status" class="card reminder" hidden></div>
+            <div id="clip-phonebox" class="card" hidden>
+              <div class="headrow tight"><h2 class="section">Phone</h2><button id="clip-phone-close" class="btn small">Close</button></div>
+              <div class="phonegrid">
+                <div id="clip-qr" class="qr" aria-label="QR code for your phone"></div>
+                <div>
+                  <p class="hint">Scan this with your phone's camera. The page works on your Wi-Fi only (no cloud). On the phone you can copy what this PC
+                    offers, or send text or a photo here: it goes into your clipboard history and onto the clipboard, ready to paste.</p>
+                  <p class="hint">Your phone warns that the connection isn't private. That's expected: this computer made its own certificate to encrypt the transfer. Choose to continue (in Safari: Show Details, then visit this website). Only do this on Wi-Fi you trust.</p>
+                  <p class="meta" id="clip-phone-offer"></p>
+                  <p class="meta" id="clip-phone-url"></p>
+                  <p class="status" id="clip-phone-status"></p>
+                </div>
+              </div>
+            </div>
+            <label class="searchbox">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+              <input id="clip-search" type="search" aria-label="Search your clipboard" placeholder="Search what you copied" autocomplete="off" spellcheck="false" />
+            </label>
+            <h2 class="section" id="clip-pinned-head">Pinned</h2>
+            <div id="clip-pinned" class="list"></div>
+            <h2 class="section">Recent</h2>
+            <div id="clip-list" class="list"></div>
+            <div id="clip-empty" class="card empty" hidden><strong>Nothing here yet</strong><span id="clip-empty-text">Copy something in any app and it shows up here.</span></div>
+          </section>
+
+          <!-- Voice Test -->
+          <section class="page narrow" data-page="voicetest" aria-label="Voice Test" hidden>
+            <div class="headrow">
+              <h1>Voice Test</h1>
+              <div class="actions"><button id="vt-check" class="btn primary">Run check</button></div>
+            </div>
+            <p class="hint">Read short phrases aloud so Updraft can measure how well it hears you. The recordings and their text stay on this PC,
+              in their own folder (not in your dictation history), unencrypted, until you delete them. Nothing is sent anywhere.</p>
+            <div class="tabs" role="tablist" aria-label="Voice Test">
+              <button class="tab on" data-vt-tab="record" role="tab" aria-selected="true">Record</button>
+              <button class="tab" data-vt-tab="library" role="tab" aria-selected="false">Library</button>
+            </div>
+            <div id="vt-record">
+              <div class="card">
+                <div class="inline wrap vtlabels">
+                  <label for="vt-mic">Mic</label><select id="vt-mic"></select>
+                  <label for="vt-place">Where</label><select id="vt-place"></select>
+                </div>
+                <p class="meta" id="vt-progress"></p>
+                <div class="phrasebox">
+                  <span class="meta" id="vt-cat"></span>
+                  <div id="vt-phrase" class="phrasetext"></div>
+                </div>
+                <div class="actions">
+                  <button id="vt-rec" class="btn primary">Record</button>
+                  <button class="btn" id="vt-skip">Skip</button>
+                  <button class="btn" id="vt-cancel" hidden>Cancel</button>
+                </div>
+                <p class="status" id="vt-status"></p>
+              </div>
+              <div class="card">
+                <h2 class="section">Names</h2>
+                <p class="hint">People, companies and places you say. Each name gets two phrases to read. Names and Dictionary words are scored for exact spelling.</p>
+                <form id="vt-name-form" class="addrow">
+                  <input id="vt-name" class="addfield" aria-label="Add a name" placeholder="Add a name" autocomplete="off" spellcheck="false" />
+                  <button class="btn" type="submit">Add</button>
+                </form>
+                <div id="vt-names" class="chips"></div>
+              </div>
+            </div>
+            <div id="vt-library" hidden>
+              <div class="headrow tight"><span class="meta" id="vt-count"></span><button id="vt-delete-all" class="btn danger">Delete all</button></div>
+              <div id="vt-list" class="list"></div>
+              <div id="vt-empty" class="card empty" hidden><strong>No recordings yet</strong>Record a few phrases on the Record tab.</div>
+            </div>
+            <div id="vt-result"></div>
+          </section>
+
+          <!-- Speech Models -->
+          <section class="page narrow" data-page="models" aria-label="Speech Models" hidden>
+            <div class="headrow"><div><h1>Speech Models</h1><span class="meta">Downloaded with one click and checked with SHA-256. Your audio never leaves this PC.</span></div></div>
+            <div id="models-list" class="stack"></div>
+          </section>
+
+          <!-- Improvement -->
+          <section class="page narrow" data-page="improvement" aria-label="Improvement" hidden>
+            <div class="headrow"><h1>Improvement</h1></div>
+            <div id="imp-reminder" class="card reminder" hidden>
+              <h2 class="section">Time for your monthly check</h2>
+              <p class="hint">It's been a month. Running the check tests your recordings on this PC; it never sends, downloads or changes anything.</p>
+              <div class="actions"><button id="imp-reminder-run" class="btn primary">Run the check</button><button class="btn" id="imp-reminder-later">Remind me later</button></div>
+            </div>
+            <div class="card">
+              <h2 class="section">Current setup</h2>
+              <dl id="imp-setup" class="kv"></dl>
+            </div>
+            <div class="card">
+              <h2 class="section">Last check</h2>
+              <div id="imp-last"></div>
+              <div class="actions">
+                <button id="imp-check" class="btn primary">Run the check</button>
+                <button class="btn" id="imp-compare">Compare other models on this PC</button>
+              </div>
+              <p class="hint">Both use only what's already on this PC. Nothing is sent or downloaded, and nothing changes unless you click Switch.</p>
+              <div id="imp-progress" class="meta"></div>
+            </div>
+            <div id="imp-comparison"></div>
+            <div class="card">
+              <h2 class="section">Dictionary suggestions</h2>
+              <p class="hint">From corrections you made more than once (Fix text and Save This Mistake on Home). Nothing is added until you approve it.</p>
+              <div id="imp-suggestions"></div>
+            </div>
+            <div class="card">
+              <h2 class="section">Score history</h2>
+              <div id="imp-history"></div>
+            </div>
+            <div class="card">
+              <h2 class="section">Speech models on this PC</h2>
+              <div id="imp-rollback"></div>
+              <div id="imp-models" class="list"></div>
+            </div>
+            <div class="card" id="vc-card">
+              <h2 class="section">Capture my voice</h2>
+              <p class="hint">Leaves a mic open in the background and keeps short clips of <strong>your voice only</strong>, so Updraft can be
+                trained on how you talk and the words you use. Other voices are checked and thrown away before anything is saved. It
+                pauses itself while you dictate, record a meeting or record the Voice Test. Clips stay on this PC.</p>
+              <div class="inlineset switchrow"><span class="meta">Turn on</span><label class="toggle"><input id="vc-enabled" type="checkbox" aria-label="Capture my voice" /><span></span></label></div>
+              <p id="vc-status" class="meta"></p>
+              <div id="vc-steps"></div>
+              <dl id="vc-stats" class="kv"></dl>
+              <div id="vc-enroll" hidden>
+                <p class="hint">Read each line out loud the way you normally talk. Each one records for 7 seconds.</p>
+                <p id="vc-prompt" class="enrollprompt"></p>
+                <p id="vc-enroll-meta" class="meta"></p>
+                <div class="actions"><button id="vc-take" class="btn primary">Record this line</button><button class="btn" id="vc-enroll-save">Save my voice</button><button class="btn" id="vc-enroll-cancel">Cancel</button></div>
+              </div>
+              <div class="actions">
+                <label class="meta">Voice check <select id="vc-strictness"><option value="relaxed">Relaxed</option><option value="normal">Normal</option><option value="strict">Strict</option></select></label>
+                <button class="btn" id="vc-open">Open clips folder</button>
+                <button class="btn" id="vc-reteach">Teach it my voice again</button>
+                <button id="vc-delete" class="btn danger">Delete all clips…</button>
+              </div>
+              <p class="hint">Turning clips into a better model is done with the tools in <code>training/</code> (Claude Code runs them for you).</p>
+            </div>
+            <div class="card">
+              <h2 class="section">Move to another PC</h2>
+              <p class="hint warn"><strong>Exports contain your voice recordings.</strong> An export holds your Voice Test recordings and their text, your Dictionary and
+                approved corrections. It's saved only where you choose and never uploaded. Keep it private.</p>
+              <div class="actions"><button class="btn" id="imp-export">Export…</button><button class="btn" id="imp-import">Import…</button></div>
+            </div>
+          </section>
+
+          <!-- Dictionary -->
+          <section class="page narrow" data-page="dictionary" aria-label="Dictionary" hidden>
+            <div class="headrow">
+              <h1>Dictionary</h1>
+              <div class="actions">
+                <button class="btn" id="dict-import">Import</button>
+                <button id="dict-add" class="btn primary">Add new</button>
+              </div>
+            </div>
+            <div class="tabs" role="tablist" aria-label="Dictionary entries">
+              <button class="tab on" data-dict-tab="all" role="tab" aria-selected="true">All</button>
+              <button class="tab" data-dict-tab="words" role="tab" aria-selected="false">Words</button>
+              <button class="tab" data-dict-tab="replacements" role="tab" aria-selected="false">Replacements</button>
+            </div>
+            <section class="banner" data-tipid="dictionary" aria-label="Tip">
+              <svg class="arcs" viewBox="0 0 300 300" aria-hidden="true"><circle cx="220" cy="220" r="70"></circle><circle cx="220" cy="220" r="120"></circle><circle cx="220" cy="220" r="170"></circle></svg>
+              <button class="bannerx iconbtn" aria-label="Hide this tip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+              <h2>Teach Updraft your trade</h2>
+              <p>Add the names, brands and terms it gets wrong. Words help speech recognition, cleanup and meeting notes spell them right. Replacements swap what it heard for what you meant, on this PC.</p>
+              <div class="chips"><button class="btn small bannerbtn" id="dict-add-tip">Add a word</button></div>
+            </section>
+            <form id="dict-form" class="addrow" hidden>
+              <input id="dict-a" class="addfield" aria-label="New word" placeholder="New word" autocomplete="off" spellcheck="false" />
+              <input id="dict-b" class="addfield" aria-label="Turns into" placeholder="Turns into (optional)" autocomplete="off" spellcheck="false" />
+              <button id="dict-save" type="submit" class="btn primary">Save</button>
+              <button class="btn" id="dict-cancel" type="button">Cancel</button>
+            </form>
+            <p id="dict-hint" class="hint"></p>
+            <div id="dict-list" class="list"></div>
+            <div id="dict-empty" class="card empty" hidden><strong>Nothing here yet</strong>Click Add new to make your first one.</div>
+          </section>
+
+          <!-- Style -->
+          <section class="page narrow" data-page="style" aria-label="Style" hidden>
+            <div class="headrow"><h1>Style</h1></div>
+            <div class="tabs" role="tablist" aria-label="Kind of app" id="style-tabs"></div>
+            <section class="banner" data-tipid="style" aria-label="Tip">
+              <svg class="arcs" viewBox="0 0 300 300" aria-hidden="true"><circle cx="220" cy="220" r="70"></circle><circle cx="220" cy="220" r="120"></circle><circle cx="220" cy="220" r="170"></circle></svg>
+              <button class="bannerx iconbtn" aria-label="Hide this tip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+              <h2>Sound right in every app</h2>
+              <p>Pick how Updraft should write for each kind of app. Claude cleanup uses it to shape your dictation.</p>
+            </section>
+            <div id="style-off" class="card" hidden><strong>Style works through AI cleanup, which is off.</strong> <span class="meta">Turn on Polish transcripts with Claude in <button id="style-ai" class="btn link">Settings → Writing</button>. Without it, dictations are pasted as transcribed.</span></div>
+            <p id="style-apps" class="meta"></p>
+            <div id="style-tones" class="tones" role="radiogroup" aria-label="Tone"></div>
+          </section>
+
+          <!-- Transforms -->
+          <section class="page narrow" data-page="transforms" aria-label="Transforms" hidden>
+            <div class="headrow">
+              <h1>Transforms</h1>
+              <div class="inlineset switchrow"><span class="meta">Turn on</span><label class="toggle"><input id="tf-enabled" type="checkbox" aria-label="Turn on Transforms" /><span></span></label></div>
+            </div>
+            <section class="banner" data-tipid="transforms" aria-label="Tip">
+              <svg class="arcs" viewBox="0 0 300 300" aria-hidden="true"><circle cx="220" cy="220" r="70"></circle><circle cx="220" cy="220" r="120"></circle><circle cx="220" cy="220" r="170"></circle></svg>
+              <button class="bannerx iconbtn" aria-label="Hide this tip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+              <h2>Rework text anywhere you write</h2>
+              <p>Select some text in any app and press a transform's hotkey to clean it up, shorten it, or turn it into something else. Or run one on every dictation.</p>
+            </section>
+            <p id="tf-note" class="meta"></p>
+            <div class="list tfauto">
+              <div class="row">
+                <div class="grow"><div class="rowtitle">Run after every dictation</div><span class="meta">Rewrite each dictation with one transform before it's pasted (adds Claude's wait).</span></div>
+                <div class="inlineset">
+                  <select id="tf-auto-id" aria-label="Transform to run after every dictation"></select>
+                  <label class="toggle"><input id="tf-auto" type="checkbox" aria-label="Run after every dictation" /><span></span></label>
+                </div>
+              </div>
+            </div>
+            <div class="headrow tfhead">
+              <h2>My transforms</h2>
+              <button id="tf-create" class="btn primary">Create new</button>
+            </div>
+            <div id="tf-cards" class="tcards"></div>
+          </section>
+
+          <!-- Scratchpad -->
+          <section class="page narrow" data-page="scratchpad" aria-label="Scratchpad" hidden>
+            <div class="headrow"><h1>Scratchpad</h1><button id="sp-new" class="btn primary">New note</button></div>
+            <section class="banner" data-tipid="scratchpad" aria-label="Tip">
+              <svg class="arcs" viewBox="0 0 300 300" aria-hidden="true"><circle cx="220" cy="220" r="70"></circle><circle cx="220" cy="220" r="120"></circle><circle cx="220" cy="220" r="170"></circle></svg>
+              <button class="bannerx iconbtn" aria-label="Hide this tip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+              <h2>A place to think out loud</h2>
+              <p>Talk through a to-do list or a rough idea here before it goes anywhere else. Notes stay on this PC, encrypted with your Windows account.</p>
+            </section>
+            <div id="sp-unavailable" class="card empty" hidden><strong>Scratchpad unavailable</strong>Windows secure storage isn't working, so notes can't be saved.</div>
+            <div id="sp-editor" hidden>
+              <textarea id="sp-text" class="noteinput sp" aria-label="Note"></textarea>
+              <div class="actions"><button id="sp-save" class="btn primary">Save note</button><button class="btn" id="sp-cancel">Cancel</button><span id="sp-saved" class="meta"></span></div>
+            </div>
+            <h2 class="section sp-recent">Recent notes</h2>
+            <div id="sp-list" class="list"></div>
+            <div id="sp-empty" class="card empty" hidden><strong>No notes yet</strong>Click New note to start one.</div>
+          </section>
+
+          <!-- Snippets -->
+          <section class="page narrow" data-page="snippets" aria-label="Snippets" hidden>
+            <div class="headrow">
+              <h1>Snippets</h1>
+              <div class="actions">
+                <button class="btn" id="snip-import">Import</button>
+                <button id="snip-add" class="btn primary">Add new</button>
+              </div>
+            </div>
+            <section class="banner" data-tipid="snippets" aria-label="Tip">
+              <svg class="arcs" viewBox="0 0 300 300" aria-hidden="true"><circle cx="220" cy="220" r="70"></circle><circle cx="220" cy="220" r="120"></circle><circle cx="220" cy="220" r="170"></circle></svg>
+              <button class="bannerx iconbtn" aria-label="Hide this tip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+              <h2>Say a few words, get the whole message</h2>
+              <p>Save the lines you repeat every day, then say the trigger while dictating to drop them in.</p>
+              <div class="chips"><span class="tipchip">"my address"</span><span class="tipchip">→</span><span class="tipchip">your full mailing address</span></div>
+            </section>
+            <form id="snip-form" class="addrow" hidden>
+              <input id="snip-a" class="addfield" aria-label="Trigger" placeholder="Trigger (what you say)" autocomplete="off" spellcheck="false" />
+              <textarea id="snip-b" class="addfield" aria-label="Turns into" placeholder="Turns into" rows="2"></textarea>
+              <button id="snip-save" type="submit" class="btn primary">Save</button>
+              <button class="btn" id="snip-cancel" type="button">Cancel</button>
+            </form>
+            <div id="snip-list" class="list"></div>
+            <div id="snip-empty" class="card empty" hidden><strong>No snippets yet</strong>Click Add new to save your first one.</div>
+          </section>
+        </main>
+
+        <!-- Meeting note: beside the app while recording, or alone in its own window when popped out -->
+        <aside id="notepanel" class="livepanel glass-panel" aria-label="Meeting note" hidden>
+          <div class="livehead">
+            <div class="headrow tight">
+              <h2 id="note-title">New meeting note</h2>
+              <span class="inlineset">
+                <button id="note-popout" class="btn small">Pop out</button>
+                <button id="note-close" class="iconbtn" aria-label="Close meeting note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+              </span>
+            </div>
+            <div class="notechips">
+              <span id="note-date" class="notechip"></span>
+              <button id="note-folder" class="notechip">Add folder</button>
+              <span id="note-clock" class="notechip rec" hidden></span>
+            </div>
+          </div>
+          <div class="tabs livetabs" role="tablist" aria-label="Meeting note">
+            <button class="tab on" data-note-tab="mine" role="tab" aria-selected="true">My notes</button>
+            <button class="tab" data-note-tab="transcript" role="tab" aria-selected="false">Transcript</button>
+            <button class="tab" data-note-tab="summary" role="tab" aria-selected="false">Summary</button>
+            <button class="tab" data-note-tab="answers" role="tab" aria-selected="false" hidden>Answers</button>
+          </div>
+          <div class="livescroll" aria-live="polite">
+            <textarea id="note-mine" class="noteinput" aria-label="My notes" placeholder="Jot anything you want here. Your notes stay on this PC."></textarea>
+            <div id="note-transcript" hidden></div>
+            <div id="note-summary" hidden></div>
+            <div id="note-answers" hidden></div>
+          </div>
+          <div id="note-speakers" class="livefoot" hidden>
+            <label class="meta" for="note-name-them">Know who's talking? Name them here.</label>
+            <div class="speakerrow">
+              <input id="note-name-you" type="text" autocomplete="off" maxlength="60" placeholder="You" aria-label="Name for You" />
+              <input id="note-name-them" type="text" autocomplete="off" maxlength="60" placeholder="Them (everyone on the call)" aria-label="Name for Them" />
+            </div>
+          </div>
+          <div class="liveask">
+            <button class="btn" id="note-stop" hidden>Stop</button>
+            <span id="note-pause-hint" class="meta" hidden></span>
+            <form id="note-ask-form" class="askrow">
+              <input id="note-ask" type="text" autocomplete="off" aria-label="Ask about this meeting" aria-describedby="note-ask-note" placeholder="Ask anything" maxlength="2000" />
+              <button class="btn" id="note-ask-send" type="submit">Ask</button>
+            </form>
+            <p id="note-ask-note" class="meta asknote"></p>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Settings pop-up (moved from the old Settings window; same controls and ids) -->
+    <ud-modal id="settings-dialog" hidden>
+      <div class="dialog settings" role="dialog" aria-modal="true" aria-label="Settings">
+        <header>Settings<span class="grow"></span>
+          <button id="settings-close" class="iconbtn" aria-label="Close settings">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+          </button>
+        </header>
+        <div class="cols">
+        <nav class="setnav" aria-label="Settings sections">
+          <label class="searchbox setsearch">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+            <input id="settings-search" type="search" aria-label="Search settings" placeholder="Search settings" autocomplete="off" spellcheck="false" />
+          </label>
+          <button class="nav navbtn" data-section="appearance"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><circle cx="8.5" cy="10" r="1.2"></circle><circle cx="12" cy="7.5" r="1.2"></circle><circle cx="15.5" cy="10" r="1.2"></circle><path d="M12 20.5a2.5 2.5 0 0 1 0-5h2.5"></path></svg><span>Look</span></button>
+          <button class="nav navbtn" data-section="speaking"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"></path></svg><span>Speaking</span></button>
+          <button class="nav navbtn" data-section="writing"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="M13.5 6.5l4 4"></path></svg><span>Writing</span></button>
+          <button class="nav navbtn" data-section="shortcuts" id="settings-nav-shortcuts" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"></path></svg><span>Shortcuts</span> <span class="pill accent newtag">New</span></button>
+          <button class="nav navbtn" data-section="meetings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"></rect><path d="M8 3v4M16 3v4M3.5 10h17"></path></svg><span>Meetings</span></button>
+          <button class="nav navbtn" data-section="clipboard"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 4h6v3H9z"></path><path d="M9 12h6M9 16h4"></path></svg><span>Clipboard</span></button>
+          <button class="nav navbtn" data-section="privacy"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z"></path></svg><span>Privacy</span></button>
+          <button class="nav navbtn" data-section="connectors"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7V3M15 7V3"></path><path d="M6 7h12v4a6 6 0 0 1-12 0z"></path><path d="M12 17v4"></path></svg><span>Connectors</span> <span class="pill accent newtag">New</span></button>
+          <button class="nav navbtn" data-section="about"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 11v5.5M12 7.5h.01"></path></svg><span>About &amp; updates</span></button>
+        </nav>
+        <div class="setpane setmain">
+          <h3 id="settings-title">Settings</h3>
+          <!-- Search over all of Settings (app/settings-popup.ts): matching rows show with their section's name. -->
+          <p id="settings-search-status" class="hint setsearchstatus" role="status" hidden></p>
+
+          <!-- Settings › Shortcuts (shortcutsPage setting; design approved Nov 10, 2026). Rows are drawn by app/shortcuts-page.ts. -->
+          <section class="setgroup scpage" data-section="shortcuts" aria-label="Shortcuts" hidden>
+            <p class="hint scsub">Every key combo in Updraft. Change a key where it lives: "Go to setting" takes you there.</p>
+            <label class="searchbox scsearch">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+              <input id="sc-search" type="search" aria-label="Search shortcuts" placeholder="Search by action or keys, like &quot;meeting&quot; or &quot;ctrl alt&quot;" autocomplete="off" spellcheck="false" />
+            </label>
+            <div class="scchips">
+              <button id="sc-all" type="button" class="btn small pill scchip" aria-pressed="true">All</button>
+              <button id="sc-clashes" type="button" class="btn small pill scchip" aria-pressed="false">Clashes (0)</button>
+              <span id="sc-count" class="hint sccount" role="status"></span>
+            </div>
+            <div id="sc-list"></div>
+            <p id="sc-empty" class="empty" hidden></p>
+          </section>
+
+          <section class="setgroup" data-section="speaking" aria-label="Speaking" hidden>
+            <p class="hint setlede">How you talk to Updraft: the key, the mic and the speech model.</p>
+            <div class="status err system-limits" role="note" hidden></div>
+            <div class="field row">
+              <div class="flabel"><span class="label">Dictation hotkey</span><span class="hint">Hold to talk, release to paste.</span></div>
+              <div class="inline"><kbd id="hotkey"></kbd><button class="btn" id="hotkey-change">Change</button></div>
+            </div>
+            <div class="field row" id="mac-dictation-key-row" hidden>
+              <div class="flabel">
+                <label for="mac-dictation-key">Dictate with the microphone key (F5)</label>
+                <span class="hint">For Apple keyboards with a microphone on F5. Hold it to talk. Changes that key for this whole Mac, so it stops opening Apple Dictation. Turn this off to undo it completely.</span>
+              </div>
+              <label class="toggle"><input id="mac-dictation-key" type="checkbox" /><span></span></label>
+            </div>
+            <div class="field row">
+              <div class="flabel">
+                <label for="tap-toggle">Tap to start, tap to stop</label>
+                <span class="hint">Like Apple's dictation key: tap the hotkey once to start talking hands-free, tap again to stop. Holding it still works as push-to-talk.</span>
+              </div>
+              <label class="toggle"><input id="tap-toggle" type="checkbox" /><span></span></label>
+            </div>
+            <div class="field row">
+              <div class="flabel">
+                <label for="double-tap">Double-tap for hands-free</label>
+                <span class="hint">Double-tap the hotkey to keep listening without holding it; tap once more to stop, or press Esc to cancel.</span>
+              </div>
+              <label class="toggle"><input id="double-tap" type="checkbox" /><span></span></label>
+            </div>
+            <div class="field row">
+              <div class="flabel">
+                <label for="live-dictation">Live dictation</label>
+                <span class="hint">Shows your words in a small box above the pill while you talk, made on this PC. They can correct themselves as you go. What's pasted still comes from the speech model when you let go, as before.</span>
+                <span class="hint" id="live-status"></span>
+              </div>
+              <label class="toggle"><input id="live-dictation" type="checkbox" /><span></span></label>
+            </div>
+            <div class="field row">
+              <div class="flabel">
+                <label for="live-other-languages">Live dictation in other languages</label>
+                <span class="hint">When Language isn't English, the live box uses NVIDIA's Nemotron 3.5, which knows Spanish and many other languages. Get "Live Preview, other languages" on the Speech Models page first. Off: other languages use the Whisper models, as before. English is never changed.</span>
+              </div>
+              <label class="toggle"><input id="live-other-languages" type="checkbox" /><span></span></label>
+            </div>
+            <div class="field row">
+              <div class="flabel">
+                <label for="whisper-mode">Whisper Mode</label>
+                <span class="hint">For whispering at your desk. Quiet speech is made louder before it's turned into text, and softer speech counts as talking. Try the Whispered set in the Voice Test to see if it helps you.</span>
+              </div>
+              <label class="toggle"><input id="whisper-mode" type="checkbox" /><span></span></label>
+            </div>
+            <div class="field row">
+              <div class="flabel">
+                <label for="hold-space-mute">Hold Space to mute (hands-free)</label>
+                <span class="hint">While you dictate hands-free, hold Space to mute the mic, for a cough or a quick word with someone. Let go to keep talking. A quick tap still types a space. Space works as usual the rest of the time.</span>
+              </div>
+              <label class="toggle"><input id="hold-space-mute" type="checkbox" /><span></span></label>
+            </div>
+            <div class="field row">
+              <div class="flabel">
+                <label for="pause-media">Pause music and videos while I dictate</label>
+                <span class="hint">Whatever is playing pauses when you press the hotkey, and only that starts again once your text is in. Works with apps in Windows' media controls (Spotify, browsers, Media Player). On a Mac: Music and Spotify only, and macOS asks once to let Updraft control them.</span>
+              </div>
+              <label class="toggle"><input id="pause-media" type="checkbox" /><span></span></label>
+            </div>
+            <h4 class="setsub">Microphone</h4>
+            <div class="field row">
+              <div class="flabel"><label for="mic">Microphone</label></div>
+              <select id="mic"></select>
+            </div>
+            <div class="field row">
+              <div class="flabel">
+                <label for="warm">Keep microphone open</label>
+                <span class="hint">Nothing gets clipped at the start, but the Windows mic indicator stays on.</span>
+              </div>
+              <label class="toggle"><input id="warm" type="checkbox" /><span></span></label>
+            </div>
+            <div class="field row" id="avoid-bt-row" hidden>
+              <div class="flabel">
+                <label for="avoid-bt">Don't use the AirPods mic</label>
+                <span class="hint">When the mic is set to System default and that's AirPods or other Bluetooth headphones, dictate with the Mac's own mic instead. Using the AirPods mic makes whatever you're listening to sound muffled while you talk.</span>
+              </div>
+              <label class="toggle"><input id="avoid-bt" type="checkbox" /><span></span></label>
+            </div>
+            <h4 class="setsub">Speech</h4>
+            <div class="field row">
+              <div class="flabel"><label for="language">Language</label><span class="hint" id="language-note" hidden></span></div>
+              <select id="language">
+                <option value="en">English</option>
+                <option value="auto">Detect automatically</option>
+                <option value="es">Spanish</option>
+                <option value="fr">French</option>
+                <option value="de">German</option>
+                <option value="it">Italian</option>
+                <option value="pt">Portuguese</option>
+                <option value="nl">Dutch</option>
+                <option value="ja">Japanese</option>
+                <option value="zh">Chinese</option>
+              </select>
+            </div>
+            <div class="field row">
+              <div class="flabel"><label for="model">Speech model</label><span class="hint">Get more on the <button id="open-models" type="button" class="btn link">Speech Models</button> page.</span></div>
+              <select id="model"></select>
+            </div>
+            <div class="field row">
+              <div class="flabel">
+                <label for="speech-engine">Speech engine</label>
+                <span class="hint">What turns your voice into the text that's pasted. Fluid Speech Pro is faster; get it on the Speech Models page first. When it can't help (not downloaded yet, still loading, over 30 seconds, or a language it doesn't know), Whisper does it, as before.</span>
+              </div>
+              <select id="speech-engine">
+                <option value="whisper">Whisper (default)</option>
+                <option value="parakeet">Fluid Speech Pro (faster, new)</option>
+              </select>
+            </div>
+            <h4 class="setsub">Tools</h4>
+            <div class="field row">
+              <div class="flabel"><span class="label">Dictionary</span><span class="hint">Words, replacements and snippets. <span id="dict-summary"></span></span></div>
+              <button class="btn" id="open-dictionary">Open</button>
+            </div>
+            <div class="field row">
+              <div class="flabel"><span class="label">Voice Test</span><span class="hint">Record yourself reading test phrases so Updraft can measure how well it hears you.</span></div>
+              <button class="btn" type="button" data-go-page="voicetest">Open</button>
+            </div>
+            <div class="field row">
+              <div class="flabel"><span class="label">Download more speech models</span><span class="hint">Download or remove the speech models Updraft can use.</span></div>
+              <button class="btn" type="button" data-go-page="models">Open</button>
+            </div>
+            <div class="field row">
+              <div class="flabel"><span class="label">Improvement <span id="imp-dot-row" class="navdot inline-dot" hidden></span></span><span class="hint">Scores from your Voice Test and suggested model changes, with a way back.</span></div>
+              <button class="btn" type="button" data-go-page="improvement">Open</button>
+            </div>
+          </section>
+
+          <section class="setgroup" data-section="writing" aria-label="Writing" hidden>
+            <p class="hint setlede">What happens to your words after you stop talking.</p>
+            <div class="field row">
+              <div class="flabel"><label for="paste">Paste into the focused app</label><span class="hint" id="paste-hint">Off: the text isn't pasted.</span></div>
+              <label class="toggle"><input id="paste" type="checkbox" /><span></span></label>
+            </div>
+            <div class="field row">
+              <div class="flabel">
+                <label for="send-it">Say "send it" to press Enter</label>
+                <span class="hint">End a dictation with "send it" and Updraft pastes the rest, then presses Enter in the same app (to send a chat message, for example). "I'll send it later" doesn't count. Enter is never pressed if the paste didn't work or you switched apps.</span>
+              </div>
+              <label class="toggle"><input id="send-it" type="checkbox" /><span></span></label>
+            </div>
+            <div class="field row">
+              <div class="flabel">
+                <label for="numbers-digits">Write numbers as digits</label>
+                <span class="hint">"Seventy two degrees" becomes "72 degrees", "R thirty two" becomes "R-32", "at seven thirty" becomes "at 7:30". Small words like "one of the guys" stay as they are. English only.</span>
+              </div>
+              <label class="toggle"><input id="numbers-digits" type="checkbox" /><span></span></label>
+            </div>
+            <h4 class="setsub">AI cleanup</h4>
+            <div class="field row">
+              <div class="flabel">
+                <label for="cleanup">Polish transcripts with Claude</label>
+                <span class="hint">Removes filler words, fixes punctuation, applies self-corrections ("at 3, no, 4pm").
+                  The transcript text is sent to Anthropic's API; audio never leaves your PC.</span>
+              </div>
+              <label class="toggle"><input id="cleanup" type="checkbox" /><span></span></label>
+            </div>
+            <div class="field row">
+              <div class="flabel"><label for="cleanup-model">Claude model for cleanup</label></div>
+              <select id="cleanup-model"></select>
+            </div>
+            <div class="field row tall">
+              <div class="flabel">
+                <label for="api-key">Anthropic API key</label>
+                <span class="hint">Also used by meeting notes and Transforms. Stored encrypted with your Windows account. Leave empty to use ANTHROPIC_API_KEY.</span>
+              </div>
+              <div class="inline">
+                <input id="api-key" type="password" autocomplete="off" spellcheck="false" aria-label="Anthropic API key" />
+                <button class="btn" id="api-key-save">Save</button>
+                <button class="btn" id="api-key-clear">Remove</button>
+              </div>
+              <div id="api-key-status" class="status"></div>
+            </div>
+            <div class="field row tall">
+              <div class="flabel"><span class="label">Try it</span></div>
+              <div class="inline">
+                <input id="test-text" type="text" aria-label="Text to clean up" value="um so I think we should meet at 3, no wait, 4pm on uh Thursday" />
+                <button id="test-run" class="btn primary">Test</button>
+              </div>
+              <div id="test-status" class="status"></div>
+            </div>
+            <h4 class="setsub">Advanced</h4>
+            <div class="field row">
+              <div class="flabel">
+                <label for="restore">Clipboard restore wait (ms)</label>
+                <span class="hint">Raise it if an app pastes your old clipboard instead of the dictation.</span>
+              </div>
+              <input id="restore" type="number" min="50" max="3000" step="50" />
+            </div>
+          </section>
+
+          <section class="setgroup" data-section="meetings" aria-label="Meetings" hidden>
+            <p class="hint setlede">Recording, transcripts and notes for calls.</p>
+            <div class="status err system-limits" role="note" hidden></div>
+            <div class="field row">
+              <div class="flabel"><span class="label">Start / stop a meeting</span><span class="hint">Press once to start recording a meeting, again to stop.</span></div>
+              <div class="inline"><kbd id="meeting-hotkey"></kbd><button class="btn" id="meeting-hotkey-change">Change</button></div>
+            </div>
+            <div class="field row tall">
+              <div class="flabel">
+                <span class="label">Save meetings in</span>
+                <span class="hint">Each meeting gets its own folder with transcript.md and notes.md. Stays on this PC.</span>
+              </div>
+              <div class="inline">
+                <input id="meetings-folder" type="text" readonly aria-label="Meetings folder" />
+                <button class="btn" id="meetings-folder-choose">Choose...</button>
+              </div>
+              <div id="meetings-folder-warning" class="status err" hidden></div>
+            </div>
+            <div class="field row">
+              <div class="flabel">
+                <label for="meeting-detection">Offer to record Teams and Zoom meetings</label>
+                <span class="hint">When Teams or Zoom has used your mic for 30 seconds, asks whether to record. It never records unless you click Record.</span>
+              </div>
+              <label class="toggle"><input id="meeting-detection" type="checkbox" /><span></span></label>
+            </div>
+            <div class="field row tall" id="ignored-row">
+              <div class="flabel">
+                <span class="label">Ignored apps</span>
+                <span class="hint">Apps you chose "Ignore for this app" for. They won't ask until you stop ignoring them.</span>
+              </div>
+              <div id="ignored-apps" class="inline"></div>
+            </div>
+            <div class="field row">
+              <div class="flabel">
+                <label for="meeting-live">Live transcript</label>
+                <span class="hint">Shows lines in the meeting note while you record, made on this PC. It uses a little CPU during the call. The saved transcript is still made after the meeting, at full quality.</span>
+              </div>
+              <label class="toggle"><input id="meeting-live" type="checkbox" /><span></span></label>
+            </div>
+            <div class="field row">
+              <div class="flabel">
+                <label for="meeting-speakers">Speaker labels</label>
+                <span class="hint">After each meeting, tells the other people apart by voice on this PC: Speaker 1, 2, 3 instead of
+                  Them. You stays You. For in-person recordings, the one microphone is split. Labels can be wrong; you can rename,
+                  merge, or move a line. No voice fingerprints are saved. If it can't, the transcript keeps You and Them.</span>
+                <span class="hint" id="meeting-speakers-status"></span>
+              </div>
+              <label class="toggle"><input id="meeting-speakers" type="checkbox" /><span></span></label>
+            </div>
+            <div class="field row">
+              <div class="flabel">
+                <label for="meeting-note-auto">Open the meeting note when recording starts</label>
+                <span class="hint">Beside Updraft's window, if it's open. Never pops up on its own; the meeting bar has a Notes button.</span>
+              </div>
+              <label class="toggle"><input id="meeting-note-auto" type="checkbox" /><span></span></label>
+            </div>
+            <h4 class="setsub">Notes</h4>
+            <div class="field row">
+              <div class="flabel">
+                <label for="meeting-notes">Write notes with Claude</label>
+                <span class="hint">When this is on, each meeting's transcript is sent to Anthropic to write the notes, if a Claude key is found
+                  (saved here, or set in ANTHROPIC_API_KEY). If it fails, the transcript is still saved and you can retry.</span>
+              </div>
+              <label class="toggle"><input id="meeting-notes" type="checkbox" /><span></span></label>
+            </div>
+            <div class="field row">
+              <div class="flabel"><label for="meeting-notes-model">Claude model for meeting notes</label></div>
+              <select id="meeting-notes-model"></select>
+            </div>
+            <div class="field row">
+              <div class="flabel">
+                <label for="meeting-audio-retention">Keep meeting audio</label>
+                <span class="hint" id="meeting-audio-hint">So you can play each transcript line. Kept audio is stored unencrypted on this PC, then deleted; the transcript stays. Audio is always kept if transcription fails.</span>
+              </div>
+              <select id="meeting-audio-retention">
+                <option value="7">7 days</option>
+                <option value="30">30 days</option>
+                <option value="90">90 days</option>
+                <option value="forever">Forever</option>
+                <option value="never">Never</option>
+              </select>
+            </div>
+            <div class="field row">
+              <div class="flabel"><span class="label">Past meetings</span></div>
+              <button class="btn" id="open-meetings">Open Meetings</button>
+            </div>
+          </section>
+
+          <section class="setgroup" data-section="clipboard" aria-label="Clipboard" hidden>
+            <p class="hint setlede">Clipboard history and the quick picker.</p>
+            <div class="field row">
+              <div class="flabel">
+                <label for="clip-enabled">Clipboard history</label>
+                <span class="hint">Keeps what you copy or cut (text, links, images, file paths) on this PC only, encrypted, apart from your dictations.
+                  Never sent to Claude, the cloud or any connector. Updraft's own dictation pastes are never kept.</span>
+              </div>
+              <label class="toggle"><input id="clip-enabled" type="checkbox" /><span></span></label>
+            </div>
+            <div class="field row">
+              <div class="flabel"><label for="clip-paused">Pause capture</label><span class="hint">Nothing new is kept until you turn this off. Also in the tray menu.</span></div>
+              <label class="toggle"><input id="clip-paused" type="checkbox" /><span></span></label>
+            </div>
+            <div class="field row">
+              <div class="flabel"><label for="clip-retention">Keep history</label><span class="hint">Pinned items are kept forever.</span></div>
+              <select id="clip-retention">
+                <option value="30">30 days</option>
+                <option value="90">90 days</option>
+                <option value="365">1 year</option>
+                <option value="forever">Forever</option>
+              </select>
+            </div>
+            <div class="field row">
+              <div class="flabel">
+                <span class="label">Quick picker shortcut</span>
+                <span class="hint">Opens the picker over the app you're in.</span>
+              </div>
+              <div class="inline"><kbd id="clip-picker-key" data-mac="Control+Option+C">Ctrl+Alt+C</kbd><button class="btn" id="clip-picker-change" type="button">Change</button></div>
+            </div>
+            <div class="field row tall">
+              <div class="flabel">
+                <span class="label">Apps to ignore</span>
+                <span class="hint">Copies from these apps are never kept (by program name, e.g. KeePass.exe). Password managers that mark copies private are skipped anyway.</span>
+              </div>
+              <div id="clip-ignored" class="inline wrap"></div>
+              <form id="clip-ignore-form" class="addrow">
+                <input id="clip-ignore-app" class="addfield" aria-label="App to ignore" placeholder="App to ignore, e.g. KeePass.exe" autocomplete="off" spellcheck="false" />
+                <button class="btn" type="submit">Add</button>
+              </form>
+            </div>
+            <div class="field row">
+              <div class="flabel"><span class="label">Pinned item shortcuts</span><span class="hint">Set a shortcut on any pinned item on the Clipboard page.</span></div>
+              <button class="btn" type="button" id="clip-pins-open" data-go-page="clipboard">Open Clipboard</button>
+            </div>
+          </section>
+
+
+          <section class="setgroup" data-section="appearance" aria-label="Look" hidden>
+            <div class="field row">
+              <div class="flabel"><span class="label">Theme</span><span class="hint">Pick a theme and the whole app follows it.</span></div>
+              <span id="theme-name" class="pill"></span>
+            </div>
+            <!-- The shared theme picker (theme/themes.js, drawn by app/settings-popup.ts): the same one Drift has. -->
+            <div id="theme-picker"></div>
+            <div class="field row">
+              <div class="flabel">
+                <label for="theme-follow">Follow Windows</label>
+                <span class="hint" data-mac="Latte when your Mac is light, Mocha when it's dark. Picking a theme turns this off.">Latte when Windows is light, Mocha when it's dark. Picking a theme turns this off.</span>
+              </div>
+              <label class="toggle"><input id="theme-follow" type="checkbox" /><span></span></label>
+            </div>
+            <div class="field row">
+              <div class="flabel">
+                <label for="transparency">Window transparency</label>
+                <span class="hint" id="transparency-hint" data-mac="Lets your desktop show through the window, blurred, from 0% to 40%, in the dark themes. Text, buttons and cards stay solid, pop-ups and menus stay easy to read, and the dictation pill and meeting windows never change. If nothing shows through, check that Reduce transparency is off in System Settings, Accessibility, Display.">Lets your desktop show through the window (Windows 11), from 0% to 40%, in the dark themes. Text, buttons and cards stay solid, pop-ups and menus stay easy to read,
+                  and the dictation pill and meeting windows never change. Windows shows it while Updraft is the window in front.</span>
+              </div>
+              <div class="inline slider">
+                <input id="transparency" type="range" min="0" max="40" step="1" value="0" aria-describedby="transparency-hint" />
+                <output id="transparency-value" for="transparency">0%</output>
+                <button class="btn" id="transparency-reset" type="button">Reset</button>
+              </div>
+            </div>
+            <div class="field row">
+              <div class="flabel">
+                <label for="pill-idle">Show the pill when idle</label>
+                <span class="hint">Keeps the pill at the bottom of the screen with two buttons: hands-free dictation, and start a meeting. Clicking it never moves your cursor.</span>
+              </div>
+              <label class="toggle"><input id="pill-idle" type="checkbox" /><span></span></label>
+            </div>
+            <div class="field row" id="slim-pill-row">
+              <div class="flabel">
+                <label for="slim-pill">Slim pill</label>
+                <span class="hint">Shows the pill as a thin line. Point at it for the buttons. While you talk it opens a little and shows a wave.</span>
+              </div>
+              <label class="toggle"><input id="slim-pill" type="checkbox" /><span></span></label>
+            </div>
+          </section>
+
+
+          <!-- Settings › Connectors. Rows are drawn by app/connectors-page.ts. -->
+          <section class="setgroup cx" data-section="connectors" aria-label="Connectors" hidden>
+            <div class="field row">
+              <div class="flabel">
+                <label for="cx-enabled">Let AI apps search my meetings</label>
+                <span class="hint" id="cx-can-read">Read-only. AI apps can search your meeting transcripts and AI notes, never change or delete them. Each app asks for your OK first.</span>
+                <span class="hint cxerr" id="cx-state" role="status" hidden></span>
+              </div>
+              <label class="toggle"><input id="cx-enabled" type="checkbox" /><span></span></label>
+            </div>
+            <div class="field row cxsub off" id="cx-history-row">
+              <div class="flabel">
+                <label for="cx-history">Also let them search my dictation history</label>
+                <span class="hint" id="cx-history-privacy">When an AI app finds a dictation, its text goes to that app's AI company (like Anthropic or Google), the same as text you paste into a chat. Web and phone AIs never see your dictations.</span>
+                <span class="hint" id="cx-history-home" hidden>History is off on Home, so there's nothing to search.</span>
+              </div>
+              <label class="toggle"><input id="cx-history" type="checkbox" disabled /><span></span></label>
+            </div>
+            <p class="hint cxsubnote" id="cx-history-note" role="status" hidden>AI apps need a new chat to see the change.</p>
+            <div class="field row cxsub off" id="cx-clipboard-row" hidden>
+              <div class="flabel">
+                <label for="cx-clipboard">Also let them search my clipboard history</label>
+                <span class="hint" id="cx-clipboard-privacy">AI apps on this PC can then read anything you copied in the last 31 days at most, including passwords copied from Chrome, Edge or other apps that don't hide them. Text that looks like a password, key or code is hidden, but not perfectly. Copied text could also try to trick an AI app, so treat its answers with care. What it reads goes to that app's AI company. Web and phone AIs never see your clipboard.</span>
+                <span class="hint" id="cx-clipboard-home" hidden>Clipboard history is off, so there's nothing to search.</span>
+              </div>
+              <label class="toggle"><input id="cx-clipboard" type="checkbox" disabled /><span></span></label>
+            </div>
+            <p class="hint cxsubnote" id="cx-clipboard-note" role="status" hidden>AI apps need a new chat to see the change.</p>
+            <p class="cxoff" id="cx-off">Off. Nothing is running and no AI app can connect.</p>
+          </section>
+
+          <section class="setgroup cx" data-section="connectors" aria-label="AI apps" hidden>
+            <div class="cxtitle"><h2>AI apps</h2><span class="hint">Click Connect. You approve what each app can read.</span></div>
+            <div id="cx-apps" class="cxrows"></div>
+            <!-- Web access (step 6): connectors-page.ts puts this right under the claude.ai and Claude phone app row. -->
+            <div id="cx-web" class="cxweb" hidden>
+              <div class="field row">
+                <div class="flabel">
+                  <label for="cx-remote">Let web apps connect</label>
+                  <span class="hint">claude.ai, the Claude phone app and ChatGPT reach this PC through a web address. Read-only, and you approve each app on this PC.</span>
+                  <span class="hint" id="cx-remote-note">Turning this off closes the web address. Connected web apps stay signed in for later; Disconnect all signs them out.</span>
+                  <span class="hint cxerr" id="cx-remote-state" role="status" hidden></span>
+                </div>
+                <label class="toggle"><input id="cx-remote" type="checkbox" /><span></span></label>
+              </div>
+              <!-- Step 6b: the Tailscale checklist, filled in by connectors-page.ts from the last check. -->
+              <div class="cxts" id="cx-ts">
+                <div class="inline cxtshead">
+                  <span class="label">Set up the web address (Tailscale)</span>
+                  <button class="btn" id="cx-ts-check" type="button">Check again</button>
+                </div>
+                <ul id="cx-ts-list" class="plain cxtslist"></ul>
+                <span class="hint" id="cx-ts-unchecked" hidden>Not checked yet. Click Check again.</span>
+              </div>
+              <div class="field row">
+                <div class="flabel">
+                  <span class="label">Web address</span>
+                  <span class="hint cxaddr" id="cx-remote-url"></span>
+                  <span class="hint" id="cx-ts-online" role="status"></span>
+                  <span class="hint warn" id="cx-ts-change" role="status" hidden></span>
+                  <span class="hint warn" id="cx-ts-fallback" role="status" hidden></span>
+                  <span class="hint">Your PC's web address is listed publicly (all secure sites are). Nobody can use it without your pairing word and code.</span>
+                </div>
+                <button class="btn" id="cx-ts-copy" type="button" hidden>Copy</button>
+              </div>
+              <div class="field row">
+                <div class="flabel">
+                  <span class="label">Connect a web app</span>
+                  <span class="hint" id="cx-pair-status" role="status"></span>
+                </div>
+                <button class="btn" id="cx-pair" type="button">Connect a web app</button>
+              </div>
+              <div class="cxpairword" id="cx-pair-word" hidden>
+                <span class="label">Pairing word</span>
+                <b id="cx-pair-word-text"></b>
+                <span class="hint">Type it on the sign-in page that opens in the app. It only works until the countdown ends.</span>
+                <span class="hint warn" id="cx-wrong-words" role="status" hidden></span>
+              </div>
+              <div class="cxpending" id="cx-pending" hidden>
+                <span class="label">A web app wants to connect</span>
+                <ul id="cx-pending-list" class="hint plain"></ul>
+                <span class="hint warn" id="cx-pending-warn" hidden>Other sign-ins are waiting. If you didn't start them, someone else knows your web address.</span>
+                <label for="cx-code">Type the 4-digit code your browser shows</label>
+                <span class="hint">Updraft never shows the code here, so only the browser you used can be approved.</span>
+                <input id="cx-code" class="cxcodein" type="text" inputmode="numeric" maxlength="4" autocomplete="off" spellcheck="false" />
+                <div class="inline"><button class="btn" id="cx-deny" type="button">Deny all</button><button id="cx-allow" type="button" class="btn primary">Allow</button></div>
+                <span class="status" id="cx-code-status" role="status"></span>
+              </div>
+              <div class="cxwebapps">
+                <span class="label">Connected web apps</span>
+                <div id="cx-webapps" class="cxrows"></div>
+                <p class="hint" id="cx-webapps-empty">No web apps connected.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="setgroup cx" data-section="connectors" aria-label="Your accounts" hidden>
+            <div class="cxtitle"><h2>Your accounts</h2></div>
+            <div id="cx-accounts" class="cxrows"></div>
+          </section>
+
+          <section class="setgroup cx" data-section="connectors" aria-label="What AI apps read" hidden>
+            <div class="cxtitle"><h2>What AI apps read</h2><span class="hint">Last 30 days. Search words are never kept.</span></div>
+            <div class="cxlogbox">
+              <div id="cx-filters" class="inline wrap" role="group" aria-label="Show reads from"></div>
+              <div class="cxlogscroll" id="cx-log" hidden>
+                <table class="cxlog">
+                  <thead><tr><th scope="col">When</th><th scope="col">AI app</th><th scope="col">Did</th><th scope="col">Meeting</th></tr></thead>
+                  <tbody id="cx-log-rows"></tbody>
+                </table>
+              </div>
+              <p class="hint" id="cx-log-empty">Nothing read yet.</p>
+              <p class="hint" id="cx-log-more" hidden></p>
+              <p class="hint" id="cx-log-names">App names are what each app says it is. They're labels, not proof.</p>
+              <div class="inline"><button class="btn" id="cx-clear-log" type="button">Clear log</button></div>
+            </div>
+          </section>
+
+          <section class="setgroup cx" data-section="connectors" aria-label="Safety" hidden>
+            <div class="field row">
+              <div class="flabel">
+                <span class="label">Disconnect everything</span>
+                <span class="hint">If something looks wrong. Every AI app loses access until you click Connect again.</span>
+              </div>
+              <button id="cx-disconnect-all" type="button" class="btn danger">Disconnect all</button>
+            </div>
+            <div class="field row tall" id="cx-confirm-all" hidden>
+              <div class="flabel">
+                <span class="label">Disconnect every AI app now?</span>
+                <span class="hint">Updraft makes a new key, so the old one stops working at once, takes itself out of the apps it set up, and signs out every web app.</span>
+              </div>
+              <div class="inline"><button class="btn" id="cx-confirm-all-cancel" type="button">Cancel</button><button id="cx-confirm-all-ok" type="button" class="btn danger">Disconnect all</button></div>
+            </div>
+            <div class="cxallresult" id="cx-all-result" hidden>
+              <div id="cx-all-status" class="status" role="status"></div>
+              <ul id="cx-all-failures" class="hint plain"></ul>
+            </div>
+          </section>
+
+          <section class="setgroup" data-section="privacy" aria-label="Privacy" hidden>
+            <p class="hint setlede">What Updraft keeps, and for how long.</p>
+            <div class="field row">
+              <div class="flabel">
+                <label for="history-enabled">Keep dictation history</label>
+                <span class="hint">Shown on Home. Kept only on this PC, encrypted with your Windows account.</span>
+              </div>
+              <label class="toggle"><input id="history-enabled" type="checkbox" /><span></span></label>
+            </div>
+            <div class="field row">
+              <div class="flabel"><label for="history-days">Keep history for</label><span class="hint">Older days are deleted automatically.</span></div>
+              <select id="history-days">
+                <option value="1">1 day</option>
+                <option value="7">7 days</option>
+                <option value="30">30 days</option>
+                <option value="90">90 days</option>
+                <option value="365">365 days</option>
+                <option value="0">Keep until I delete</option>
+              </select>
+            </div>
+            <div class="field row">
+              <div class="flabel"><label for="save-recordings">Save every dictation as a WAV file, for testing</label><span class="hint">Plain, unencrypted WAV files on this PC. Leave it off unless you are testing.</span></div>
+              <label class="toggle"><input id="save-recordings" type="checkbox" /><span></span></label>
+            </div>
+            <div class="field row">
+              <div class="flabel"><span class="label">Clear log file</span><span class="hint">The log is for troubleshooting. Older versions wrote your dictated words into it.</span></div>
+              <button class="btn" id="clear-log">Clear log file</button>
+            </div>
+            <div class="field row tall">
+              <div class="flabel">
+                <span class="label">What goes to Claude</span>
+                <ul class="hint plain">
+                  <li><b>AI cleanup</b> (when on): each dictation's text, the name of the app it's going into, and the words in your Dictionary. Replacements and snippets are applied on this PC.</li>
+                  <li><b>Claude meeting notes</b> (when on): each meeting's transcript.</li>
+                  <li><b>Ask anything</b> (only when you ask): that meeting's transcript and notes, and your question.</li>
+                  <li><b>Transforms</b> (when on and you use one): the selected text or the dictation, the transform's instructions, and the app's name.</li>
+                  <li>Claude is used only if a key is found: a key saved in Settings, or the ANTHROPIC_API_KEY environment variable. For AI cleanup only, it can also be an <code>ant auth login</code> sign-in on this PC.</li>
+                  <li>Audio never leaves this PC.</li>
+                </ul>
+              </div>
+            </div>
+            <h4 class="setsub">Kept elsewhere</h4>
+            <div class="field row" id="privacy-clip-kept-row">
+              <div class="flabel"><span class="label">Clipboard history: <span id="privacy-clip-kept"></span></span></div>
+              <button type="button" class="btn link" data-go-row="clip-retention">Change in Clipboard</button>
+            </div>
+            <div class="field row" id="privacy-meet-kept-row">
+              <div class="flabel"><span class="label">Meeting audio: <span id="privacy-meet-kept"></span></span></div>
+              <button type="button" class="btn link" data-go-row="meeting-audio-retention">Change in Meetings</button>
+            </div>
+          </section>
+
+          <section class="setgroup" data-section="about" aria-label="About and updates" hidden>
+            <div class="field row">
+              <div class="flabel"><span class="label">Version</span></div>
+              <span id="version"></span>
+            </div>
+            <div class="field row tall">
+              <div class="flabel">
+                <span class="label">Updates</span>
+                <span class="hint">Asks GitHub for the latest version only when you click, unless Update automatically (just below) is on. Nothing installs without you.</span>
+              </div>
+              <div class="inline"><button class="btn" id="update-check" type="button">Check for updates</button></div>
+              <div id="update-status" class="status" role="status"></div>
+              <progress id="update-progress" max="100" value="0" hidden aria-label="Update download"></progress>
+              <div id="update-notes" class="updatenotes" hidden></div>
+              <ol id="update-steps" class="updatesteps" hidden></ol>
+              <div id="update-actions" class="inline"></div>
+            </div>
+            <div class="field row">
+              <div class="flabel">
+                <label for="auto-update">Update automatically</label>
+                <span class="hint">About a minute after Updraft starts, then once a week, it checks GitHub. A new version downloads quietly, never while you dictate or record, and you choose when to restart. On Windows it also installs when you quit Updraft.</span>
+              </div>
+              <label class="toggle"><input id="auto-update" type="checkbox" /><span></span></label>
+            </div>
+            <div class="field row">
+              <div class="flabel">
+                <label for="launch-at-login">Start with Windows</label>
+                <span class="hint">Opens quietly in the tray when you sign in.</span>
+              </div>
+              <label class="toggle"><input id="launch-at-login" type="checkbox" /><span></span></label>
+            </div>
+            <div class="field row tall win-only">
+              <div class="flabel">
+                <span class="label">App icons</span>
+                <span class="hint">Adds Updraft to the Start Menu and Desktop, so you can launch it without a terminal.</span>
+              </div>
+              <div class="inline"><button class="btn" id="create-shortcuts">Add icons</button></div>
+              <div id="shortcuts-status" class="status"></div>
+            </div>
+            <div class="field row">
+              <div class="flabel">
+                <label for="shortcuts-page">Shortcuts page (new)</label>
+                <span class="hint">Shows the Shortcuts page at the top of this menu: every key combo in Updraft, with a search box.</span>
+              </div>
+              <label class="toggle"><input id="shortcuts-page" type="checkbox" /><span></span></label>
+            </div>
+            <div class="field row">
+              <div class="flabel"><span class="label">Log file</span><span class="hint">Use this when something goes wrong.</span></div>
+              <button class="btn" id="open-log">Open log file</button>
+            </div>
+            <div class="field row">
+              <div class="flabel"><span class="label">Your files</span><span class="hint">Where Updraft keeps your settings and logs.</span></div>
+              <button class="btn" id="open-files">Open folder</button>
+            </div>
+            <div class="field row tall">
+              <div class="flabel"><span class="label">Credits</span></div>
+              <div class="credits">
+                <div>Mocha colours: Catppuccin (MIT License). <button id="license-catppuccin" class="btn link">View license</button></div>
+                <div>Fonts: IBM Plex Sans and IBM Plex Mono (SIL Open Font License). <button id="license-plex" class="btn link">View license</button></div>
+                <div>Speech engine (if you download it): Fluid Speech Pro by FluidVoice, built on NVIDIA Parakeet TDT 0.6B v3 and Moondream Parakeet Ultra (CC BY 4.0).</div>
+              </div>
+            </div>
+          </section>
+        </div>
+        </div>
+      </div>
+    </ud-modal>
+
+    <!-- Pop-ups use the theme's dialog build inside <ud-modal> (src/app/modal.ts), which gives them showModal() / close() / returnValue. -->
+    <ud-modal id="confirm" hidden>
+      <form method="dialog" class="dialog narrow" role="alertdialog" aria-modal="true" aria-labelledby="confirm-text">
+        <div class="bodypad"><p id="confirm-text"></p></div>
+        <footer><span class="grow"></span>
+          <button id="confirm-cancel" class="btn" value="cancel"></button>
+          <button id="confirm-ok" class="btn primary" value="ok"></button>
+        </footer>
+      </form>
+    </ud-modal>
+
+    <ud-modal id="cx-approve" hidden>
+      <div class="dialog narrow cxapprove" role="dialog" aria-modal="true" aria-labelledby="cx-approve-title">
+        <header><span id="cx-approve-title">Connect Claude Code</span></header>
+        <div class="bodypad">
+        <div id="cx-approve-ask">
+          <p id="cx-approve-intro">Claude Code on this computer will be able to:</p>
+          <!-- Redrawn by app/connectors-page.ts from approvalList() each time the sheet opens. -->
+          <ul class="cxperm" id="cx-perm">
+            <li class="yes"><span class="cxmark" aria-hidden="true">✓</span><span class="sr">Can:</span> Search your meeting titles and dates</li>
+            <li class="yes"><span class="cxmark" aria-hidden="true">✓</span><span class="sr">Can:</span> Read meeting transcripts</li>
+            <li class="yes"><span class="cxmark" aria-hidden="true">✓</span><span class="sr">Can:</span> Read AI meeting notes</li>
+            <li class="no"><span class="cxmark" aria-hidden="true">✕</span><span class="sr">Can't:</span> Your dictation history, your own My notes, audio or Claude key</li>
+            <li class="no"><span class="cxmark" aria-hidden="true">✕</span><span class="sr">Can't:</span> Your clipboard history</li>
+            <li class="no"><span class="cxmark" aria-hidden="true">✕</span><span class="sr">Can't:</span> Change or delete anything</li>
+          </ul>
+          <div class="actions end">
+            <button id="cx-approve-cancel" type="button" class="btn">Cancel</button>
+            <button id="cx-approve-allow" type="button" class="btn primary">Allow</button>
+          </div>
+        </div>
+        <p id="cx-approve-working" class="cxworking" role="status" hidden>Setting up Claude Code for you…</p>
+        <div id="cx-approve-install" hidden>
+          <p id="cx-install-message" role="status"></p>
+          <p id="cx-install-help" class="hint"></p>
+          <div class="actions end">
+            <button id="cx-install-cancel" type="button" class="btn">Cancel</button>
+            <button id="cx-install-done" type="button" class="btn primary">Done, I clicked Install</button>
+          </div>
+        </div>
+        <div id="cx-approve-result" hidden>
+          <p id="cx-approve-message" role="status"></p>
+          <p id="cx-approve-help" class="hint"></p>
+          <p id="cx-copy-status" class="status" role="status"></p>
+          <div class="actions end">
+            <button id="cx-copy-setup" type="button" class="btn">Copy setup</button>
+            <button id="cx-approve-close" type="button" class="btn primary">Close</button>
+          </div>
+        </div>
+        </div>
+      </div>
+    </ud-modal>
+
+    <ud-modal id="tf-editor" hidden>
+      <form method="dialog" class="dialog tfeditor" role="dialog" aria-modal="true" aria-labelledby="tf-editor-title">
+        <header><span id="tf-editor-title">Transform</span><span class="grow"></span><button type="button" class="iconbtn" data-close aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></header>
+        <div class="bodypad formstack">
+          <label for="tf-name">Name</label>
+          <input id="tf-name" type="text" maxlength="60" autocomplete="off" />
+          <label for="tf-instructions">What should Claude do with the text?</label>
+          <textarea id="tf-instructions" rows="5" maxlength="2000"></textarea>
+          <span class="label">Hotkey</span>
+          <div class="inline">
+            <kbd id="tf-hotkey">None</kbd>
+            <button id="tf-hotkey-change" type="button" class="btn small">Change</button>
+            <button id="tf-hotkey-clear" type="button" class="btn small">No hotkey</button>
+          </div>
+          <p class="meta">Select text in any app, then press and let go of the hotkey. It doesn't run in terminals.</p>
+        </div>
+        <footer>
+          <button id="tf-delete" type="button" class="btn danger">Delete</button>
+          <span class="grow"></span>
+          <button id="tf-cancel" class="btn" value="cancel">Cancel</button>
+          <button id="tf-save" class="btn primary" value="ok">Save</button>
+        </footer>
+      </form>
+    </ud-modal>
+
+    <ud-modal id="mistake-dialog" hidden>
+      <form method="dialog" class="dialog speakerdlg" role="dialog" aria-modal="true" aria-labelledby="mk-title">
+        <header><span id="mk-title">Save this mistake</span><span class="grow"></span><button type="button" class="iconbtn" data-close aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></header>
+        <div class="bodypad formstack">
+          <span class="label">Updraft wrote</span>
+          <p id="mk-heard" class="quote"></p>
+          <label for="mk-text">What you said</label>
+          <textarea id="mk-text" rows="3" maxlength="1000"></textarea>
+          <div class="inline wrap"><label for="mk-mic">Mic</label><select id="mk-mic"></select><label for="mk-place">Where</label><select id="mk-place"></select></div>
+          <p class="meta">This saves this dictation's recording and your text as a Voice Test sample on this PC. It's never sent anywhere, and you can delete it from the Voice Test library.</p>
+        </div>
+        <footer><span class="grow"></span>
+          <button id="mk-cancel" class="btn" value="cancel">Cancel</button>
+          <button id="mk-save" class="btn primary" value="ok">Save sample</button>
+        </footer>
+      </form>
+    </ud-modal>
+
+    <ud-modal id="speaker-dialog" hidden>
+      <form method="dialog" class="dialog speakerdlg" role="dialog" aria-modal="true" aria-labelledby="speaker-dialog-title">
+        <header><span id="speaker-dialog-title">Speaker</span></header>
+        <div class="bodypad formstack">
+          <p class="meta">Speaker labels are automatic and can be wrong. Fixes are saved to this meeting only.</p>
+          <label for="speaker-name">Name</label>
+          <div class="inline">
+            <input id="speaker-name" type="text" maxlength="60" autocomplete="off" spellcheck="false" />
+            <button id="speaker-rename" value="rename" class="btn primary">Save name</button>
+          </div>
+          <div id="speaker-move-wrap">
+            <span class="label">Move this line to</span>
+            <div id="speaker-move" class="inline wrap"></div>
+          </div>
+          <div id="speaker-merge-wrap">
+            <span class="label" id="speaker-merge-label">Merge into</span>
+            <div id="speaker-merge" class="inline wrap"></div>
+          </div>
+        </div>
+        <footer><span class="grow"></span>
+          <button id="speaker-close" class="btn" value="cancel">Close</button>
+        </footer>
+      </form>
+    </ud-modal>
+
+
+    <ud-modal id="prompt" hidden>
+      <form method="dialog" class="dialog narrow" role="dialog" aria-modal="true" aria-labelledby="prompt-label">
+        <div class="bodypad formstack">
+          <label id="prompt-label" for="prompt-input"></label>
+          <input id="prompt-input" type="text" autocomplete="off" spellcheck="false" />
+        </div>
+        <footer><span class="grow"></span>
+          <button id="prompt-cancel" class="btn" value="cancel">Cancel</button>
+          <button id="prompt-ok" class="btn primary" value="ok"></button>
+        </footer>
+      </form>
+    </ud-modal>
+
+    <section id="mistake" class="mistake glass-float" role="alertdialog" aria-labelledby="mistake-heading" hidden>
+      <strong id="mistake-heading">Started by mistake?</strong>
+      <p id="mistake-text"></p>
+      <div class="actions end"><button id="mistake-discard" class="btn">Discard</button><button id="mistake-keep" class="btn primary">Keep</button></div>
+    </section>
+
+    <input id="import-picker" type="file" accept=".txt,.csv,.tsv,text/plain,text/csv" hidden />
+
+    <div id="toast" class="toast" role="status" hidden></div>
+    <script src="../theme/themes.js"></script>
+    <script type="module" src="../dist/renderer/app/main.js"></script>
+  </body>
+</html>

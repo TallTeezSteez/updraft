@@ -1,0 +1,58 @@
+# Proves each change still builds and passes its tests on Windows, which can't be run on the Mac.
+# Runs on GitHub's own Windows machines (Dec 20, 2026: the self-hosted runner on the gaming PC is gone).
+# Uses GitHub Actions minutes.
+name: Windows check
+
+on:
+  # Main is always checked in full: the release script needs a passing check on main's newest commit.
+  push:
+    branches: [main]
+  # Branches are checked once they're a pull request, not on every work-in-progress push.
+  pull_request:
+  workflow_dispatch:
+
+# A newer push to the same pull request (or main) cancels the older check still running.
+concurrency:
+  group: windows-check-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 2
+      # A pull request that only changes docs, release notes or .md files passes in seconds without building.
+      - name: Only docs changed?
+        id: scope
+        shell: powershell
+        run: |
+          $code = 'true'
+          if ('${{ github.event_name }}' -eq 'pull_request') {
+            $files = git diff --name-only HEAD^1 HEAD
+            $codeFiles = $files | Where-Object { $_ -notmatch '^(docs/|release-notes/)' -and $_ -notmatch '\.md$' }
+            if ($files -and -not $codeFiles) { $code = 'false'; Write-Host 'Only docs changed. Skipping the build.' }
+          }
+          "code=$code" >> $env:GITHUB_OUTPUT
+      - if: steps.scope.outputs.code == 'true'
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+          cache: npm
+      - if: steps.scope.outputs.code == 'true'
+        run: npm ci --ignore-scripts
+      - if: steps.scope.outputs.code == 'true'
+        run: node node_modules/electron/install.js
+      - if: steps.scope.outputs.code == 'true'
+        run: npm run typecheck
+      - if: steps.scope.outputs.code == 'true'
+        run: npm test
+      - name: Build the Windows helper
+        if: steps.scope.outputs.code == 'true'
+        # Same Rust as the real build (scripts/package.mjs): the MSVC toolchain.
+        run: cargo +stable-x86_64-pc-windows-msvc build --manifest-path helper/Cargo.toml --release

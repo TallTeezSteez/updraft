@@ -1,0 +1,18 @@
+# Updraft voice tuning. Install torch first (see README), then this file.
+# Capture, review, mining (no GPU needed)
+sounddevice>=0.5
+soundfile>=0.12
+numpy>=1.26
+silero-vad>=5.1
+kaldi-native-fbank>=1.20
+wordfreq>=3.1
+# Training and export
+nemo_toolkit[asr]>=2.4
+transformers>=4.46
+peft>=0.13
+datasets>=3.0
+accelerate>=1.0
+librosa>=0.10
+onnx>=1.16
+onnxruntime-gpu>=1.19
+sentencepiece>=0.2

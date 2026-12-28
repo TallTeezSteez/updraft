@@ -1,0 +1,46 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": [
+    "src/main/index.ts",
+    "src/preload/*.ts",
+    "src/app/main.ts",
+    "src/recorder/recorder.ts",
+    "src/overlay/overlay.ts",
+    "src/overlay/live.ts",
+    "src/picker/picker.ts",
+    "src/gpu-warm/gpu-warm.ts",
+    "src/meeting-bar/meeting-bar.ts",
+    "src/meeting-recorder/meeting-recorder.ts",
+    "src/voice-capture/*.ts",
+    "src/bench/cli.ts",
+    "src/test/*.test.ts",
+    "scripts/*.mjs"
+  ],
+  "project": [
+    "src/**/*.ts",
+    "scripts/**/*.mjs"
+  ],
+  "ignoreDependencies": [
+    "electron-builder",
+    "@electron/asar",
+    "@electron/fuses"
+  ],
+  "ignore": [
+    "dist/**",
+    "release/**"
+  ],
+  "ignoreBinaries": [
+    "nvidia-smi",
+    "swiftc",
+    "clang",
+    "otool",
+    "file",
+    "lipo",
+    "vtool",
+    "robocopy",
+    "say",
+    "reg.exe",
+    "attrib",
+    "plutil"
+  ]
+}

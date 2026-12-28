@@ -1,0 +1,13 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <!-- wasm-unsafe-eval: the speaker model runs in WebAssembly (ONNX Runtime Web). Nothing else is allowed. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'" />
+    <title>Updraft voice capture</title>
+  </head>
+  <body>
+    <!-- Hidden window: Voice Capture (Improvement › Capture my voice). Keeps clips of your voice only. -->
+    <script type="module" src="../dist/renderer/voice-capture/voice-capture.js"></script>
+  </body>
+</html>

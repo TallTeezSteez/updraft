@@ -1,0 +1,7 @@
+catppuccin-MIT.txt is the unmodified LICENSE file of the Catppuccin palette
+(github.com/catppuccin/palette), taken from the npm package @catppuccin/palette 1.8.0.
+Updraft's "Mocha" theme uses colours from the Catppuccin Mocha palette.
+
+onnxruntime-web-MIT.txt is the MIT license of ONNX Runtime (github.com/microsoft/onnxruntime), whose WebAssembly
+build (npm package onnxruntime-web 1.29.0; the package itself ships no LICENSE file) runs Voice Capture's speaker
+check. The speaker model it runs (WeSpeaker CAM++, VoxCeleb, CC-BY-4.0) is downloaded on request, not shipped.

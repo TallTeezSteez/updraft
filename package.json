@@ -1,0 +1,44 @@
+{
+  "name": "updraft",
+  "productName": "Updraft",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Updraft: hold a hotkey, talk, release; text appears where your cursor is.",
+  "author": "The Updraft authors",
+  "main": "dist/main/index.js",
+  "scripts": {
+    "build": "node scripts/clean-dist.mjs && tsc -p . && tsc -p tsconfig.renderer.json && node scripts/copy-ort.mjs",
+    "build:helper": "cargo build --manifest-path helper/Cargo.toml --release",
+    "build:helper:mac": "node scripts/build-helper-mac.mjs",
+    "build:live:mac": "node scripts/build-live-mac.mjs",
+    "build:live": "cargo +stable-x86_64-pc-windows-msvc build --manifest-path live-engine/Cargo.toml --release",
+    "setup:whisper": "node scripts/setup-whisper.mjs",
+    "setup:live": "node scripts/setup-live.mjs",
+    "dist": "node scripts/package.mjs",
+    "dist:mac": "node scripts/package-mac.mjs",
+    "release": "node scripts/release.mjs",
+    "start": "npm run build && electron .",
+    "start:mac": "npm run build && open -n node_modules/electron/dist/Electron.app --args \"$PWD\"",
+    "typecheck": "tsc -p . --noEmit && tsc -p tsconfig.renderer.json --noEmit",
+    "lint": "oxlint src scripts",
+    "knip": "knip --reporter compact",
+    "test": "npm run build && node --test --test-reporter=spec \"dist/test/*.test.js\"",
+    "bench": "npm run build && node dist/bench/cli.js"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/qrcode": "^1.5.5",
+    "electron": "^45.2.1",
+    "electron-builder": "26.17.0",
+    "knip": "^6.44.2",
+    "onnxruntime-web": "1.29.0",
+    "oxlint": "^1.92.0",
+    "resedit": "1.7.2",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.4.0",
+    "qrcode": "^1.5.4"
+  }
+}

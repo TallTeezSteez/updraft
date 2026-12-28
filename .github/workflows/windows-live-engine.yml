@@ -1,0 +1,28 @@
+# Proves the live engine still builds on Windows when it changes. It's a long build, so it doesn't run on every push.
+# Runs on GitHub's own Windows machines (uses GitHub Actions minutes).
+name: Windows live engine
+
+on:
+  pull_request:
+    paths:
+      - 'live-engine/**'
+      - '.github/workflows/windows-live-engine.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'live-engine/**'
+      - '.github/workflows/windows-live-engine.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Build the live engine, with the same locked versions
+        # Same Rust as the real build (scripts/package.mjs): the MSVC toolchain.
+        run: cargo +stable-x86_64-pc-windows-msvc build --manifest-path live-engine/Cargo.toml --release --locked

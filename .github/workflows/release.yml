@@ -1,0 +1,65 @@
+# Puts out a new Updraft for Windows: Actions > Release > Run workflow.
+#   Version: leave blank for the next number (1.0.0 -> 1.0.1). What's new: optional.
+# Runs scripts/release.mjs, which builds, posts and checks the installer, then changes the version file the app reads.
+# Setup and the Mac: docs/releasing.md.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version (blank = next number)'
+        required: false
+      notes:
+        description: "What's new (blank = release-notes/<version>.md)"
+        required: false
+
+concurrency:
+  group: release
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Pick the version
+        shell: bash
+        env:
+          V: ${{ inputs.version }}
+        run: |
+          V="${V// /}"; V="${V#v}"
+          if [ -z "$V" ]; then
+            last=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name' | sed -n 's/^v\([0-9]*\.[0-9]*\.[0-9]*\)$/\1/p' | sort -V | tail -1)
+            if [ -z "$last" ]; then V=1.0.0; else IFS=. read -r a b c <<< "$last"; V="$a.$b.$((c + 1))"; fi
+          fi
+          [[ "$V" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Not a version: $V (use something like 1.2.3)"; exit 1; }
+          echo "VERSION=$V" >> "$GITHUB_ENV"
+          echo "Releasing Updraft $V"
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: node node_modules/electron/install.js
+      - run: npm test
+      - name: Build and post
+        shell: bash
+        env:
+          KEY: ${{ secrets.UPDRAFT_RELEASE_KEY }}
+          UPDRAFT_RELEASE_NOTES: ${{ inputs.notes }}
+        run: |
+          if [ -z "$KEY" ]; then echo "::error::The signing key isn't on GitHub yet. See docs/releasing.md."; exit 1; fi
+          printf '%s\n' "$KEY" | tr -d '\r' > "$RUNNER_TEMP/release.pem"
+          export UPDRAFT_RELEASE_KEY="$(cygpath -w "$RUNNER_TEMP/release.pem")"
+          unset KEY
+          node scripts/release.mjs "$VERSION"
+      - name: Take the key off the machine
+        if: always()
+        shell: bash
+        run: rm -f "$RUNNER_TEMP/release.pem"
