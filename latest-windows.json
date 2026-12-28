@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "notes": "## Updraft 1.0.0\r\n\r\nThe first open source Updraft. It works like 0.8.4, now with its code and downloads in one place.\r\n\r\n### Good to know\r\n- Coming from 0.8.4 or older? Install this one by hand once. After that, Updraft updates itself.\r\n- Your settings, history, meetings and speech models stay where they are.\r\n- New look in Settings: the Drift theme.",
+  "file": "Updraft-Setup-1.0.0.exe",
+  "url": "https://github.com/TallTeezSteez/updraft/releases/download/v1.0.0/Updraft-Setup-1.0.0.exe",
+  "sha256": "aa70bfb720a6f5296c8644a555db83a03933431832db468bf0e99f1ed8c1344f",
+  "size": 330796313,
+  "releasedAt": "2026-12-28T22:37:52.036Z",
+  "signature": "62wetT3YnrishsoXQjZh6RmFKM1hw9N+c5ZVpeNv50FUZYg52csJf8EiaS/E1CKsRSG7iQyzsXAlTM9kDEM/Cw=="
+}
