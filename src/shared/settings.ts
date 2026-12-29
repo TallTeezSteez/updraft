@@ -287,6 +287,11 @@ export interface Settings {
    * "R-32". English only; small words like "one of the guys" stay. Off by default; nothing changes when it's off.
    */
   writeNumbersAsDigits: boolean;
+  /**
+   * AirPods gestures (Mac only, macOS 14+): with AirPods in, moving your jaw to talk starts hands-free dictation, a
+   * nod pastes, a head shake scraps it. Off by default.
+   */
+  airpodsGestures: boolean;
   /** Main window colour theme. */
   theme: Theme;
   /**
@@ -375,6 +380,7 @@ export const DEFAULT_SETTINGS: Settings = {
   holdSpaceMute: false,
   pauseMediaWhileDictating: false,
   writeNumbersAsDigits: false,
+  airpodsGestures: false,
   theme: 'mocha',
   windowTransparency: 0,
   pillIdle: true,

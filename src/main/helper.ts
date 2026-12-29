@@ -38,6 +38,8 @@ export declare interface Helper {
   on(event: 'ready', listener: (version: string, elevated: boolean) => void): this;
   on(event: 'exit', listener: (code: number | null) => void): this;
   on(event: 'clipboard', listener: (msg: ClipboardMessage) => void): this;
+  on(event: 'headGesture', listener: (gesture: 'jaw' | 'nod' | 'shake') => void): this;
+  on(event: 'headStatus', listener: (status: string) => void): this;
 }
 
 /** Owns the helper process: spawns it, parses its JSON lines, and restarts it if it dies. */
@@ -159,6 +161,11 @@ export class Helper extends EventEmitter {
   }
 
   /** Mac only: starts clipboard change reports. */
+  /** Mac only: AirPods head gestures on or off. */
+  headMotion(on: boolean): void {
+    this.send({ type: 'headMotion', on });
+  }
+
   watchClipboard(): void {
     this.send({ type: 'watchClipboard' });
   }
@@ -303,6 +310,13 @@ export class Helper extends EventEmitter {
         console[msg.level === 'info' ? 'log' : msg.level](`[helper] ${msg.message}`);
         break;
       case 'pong':
+        break;
+      case 'headGesture':
+        this.emit('headGesture', msg.gesture);
+        break;
+      case 'headStatus':
+        console.log(`[airpods] ${msg.status}`);
+        this.emit('headStatus', msg.status);
         break;
     }
   }

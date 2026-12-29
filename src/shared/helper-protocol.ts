@@ -113,7 +113,21 @@ export interface MediaResumedMessage {
   count: number;
 }
 
+/** Mac only: an AirPods head gesture (HeadGestures.swift), sent only while headMotion is on. */
+export interface HeadGestureMessage {
+  type: 'headGesture';
+  gesture: 'jaw' | 'nod' | 'shake';
+}
+
+/** Mac only: AirPods motion state (listening, connected, disconnected, unavailable, denied, off). */
+export interface HeadStatusMessage {
+  type: 'headStatus';
+  status: string;
+}
+
 export type HelperToMain =
+  | HeadGestureMessage
+  | HeadStatusMessage
   | KeyMessage
   | ReadyMessage
   | PongMessage
@@ -164,4 +178,6 @@ export type MainToHelper =
   | { type: 'swallowKeys'; vks: number[] }
   /** Hold Space to mute: type one space in the app in front (a tap of a kept Space). */
   | { type: 'tapSpace' }
+  /** Mac only: AirPods head gestures on or off (Settings › Speaking › AirPods gestures). */
+  | { type: 'headMotion'; on: boolean }
   | { type: 'shutdown' };

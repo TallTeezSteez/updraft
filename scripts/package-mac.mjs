@@ -141,6 +141,8 @@ await builder({
         NSAudioCaptureUsageDescription: 'Updraft records computer audio only while you record a meeting. Audio stays on this Mac.',
         // Pause music and videos while I dictate (off by default): Music and Spotify, through AppleScript.
         NSAppleEventsUsageDescription: 'Updraft pauses Music or Spotify while you dictate, and plays them again after, only if you turn that on.',
+        // AirPods gestures (off by default): head motion is read only while that switch is on.
+        NSMotionUsageDescription: 'With AirPods gestures on, Updraft reads your head movement to start, paste or scrap a dictation. Nothing is saved.',
       },
     },
   },

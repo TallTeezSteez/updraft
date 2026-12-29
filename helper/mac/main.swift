@@ -604,6 +604,9 @@ func handleCommand(_ line: String) {
     let ids = message["ids"] as? [String] ?? []
     for stopped in ids { mediaStop(stopped) }
     mediaQueue.async { mediaResume(ids: ids) }
+  case "headMotion":
+    // AirPods gestures (HeadGestures.swift), only when the app's setting is on.
+    setHeadMotion(message["on"] as? Bool ?? false)
   case "maskWinKey":
     break // Windows' Start menu problem; the Command key has no equivalent
   case "shutdown":

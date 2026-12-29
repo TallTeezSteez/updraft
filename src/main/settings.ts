@@ -166,6 +166,8 @@ export function normalizeSettings(merged: Settings, fallbackHotkey = DEFAULT_SET
   s.pauseMediaWhileDictating = s.pauseMediaWhileDictating === true;
   // Write numbers as digits: only a real true turns it on.
   s.writeNumbersAsDigits = s.writeNumbersAsDigits === true;
+  // AirPods gestures: only a real true turns it on.
+  s.airpodsGestures = s.airpodsGestures === true;
   // Shortcuts page: only a real true turns it on.
   s.shortcutsPage = s.shortcutsPage === true;
   return s;

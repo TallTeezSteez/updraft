@@ -290,6 +290,16 @@ export class DictationController {
     this.lockHandsFree();
   }
 
+  /** AirPods gestures (Mac): true while recording (not while transcribing). */
+  get capturing(): boolean {
+    return this.isCapturing;
+  }
+
+  /** AirPods gestures (Mac): a head shake scraps the recording in progress, as Esc does in hands-free. */
+  cancelFromGesture(): void {
+    if (this.isCapturing) void this.finish('cancel', 'head shake', this.comboDown);
+  }
+
   /** The pill's stop: ends the recording in progress, as releasing the hotkey would. */
   stopFromPill(): void {
     if (this.isCapturing) void this.finish('save', 'pill clicked', this.comboDown);

@@ -86,6 +86,8 @@ function elements() {
     whisperMode: $<HTMLInputElement>('whisper-mode'),
     holdSpaceMute: $<HTMLInputElement>('hold-space-mute'),
     pauseMedia: $<HTMLInputElement>('pause-media'),
+    airpodsGestures: $<HTMLInputElement>('airpods-gestures'),
+    airpodsRow: $<HTMLElement>('airpods-row'),
     liveStatus: $<HTMLElement>('live-status'),
     mic: $<HTMLSelectElement>('mic'),
     warm: $<HTMLInputElement>('warm'),
@@ -314,6 +316,8 @@ function render(view: SettingsView): void {
   els.whisperMode.checked = view.whisperMode;
   els.holdSpaceMute.checked = view.holdSpaceMute;
   els.pauseMedia.checked = view.pauseMediaWhileDictating;
+  els.airpodsGestures.checked = view.airpodsGestures;
+  els.airpodsRow.hidden = !isMac;
   renderLiveStatus(view);
   els.warm.checked = view.keepMicWarm;
   els.language.value = view.language;
@@ -667,6 +671,7 @@ export async function initSettings(d: SettingsPopupDeps): Promise<SettingsView> 
   els.whisperMode.addEventListener('change', () => void save({ whisperMode: els.whisperMode.checked }));
   els.holdSpaceMute.addEventListener('change', () => void save({ holdSpaceMute: els.holdSpaceMute.checked }));
   els.pauseMedia.addEventListener('change', () => void save({ pauseMediaWhileDictating: els.pauseMedia.checked }));
+  els.airpodsGestures.addEventListener('change', () => void save({ airpodsGestures: els.airpodsGestures.checked }));
   els.meetingSpeakers.addEventListener('change', () => void save({ meetingSpeakerLabels: els.meetingSpeakers.checked }));
   els.createShortcuts.addEventListener('click', async () => {
     els.createShortcuts.disabled = true;

@@ -50,6 +50,7 @@ import { WHISPER_VAD_THRESHOLD } from './stt/whisper-mode';
 import { fluidCpuThreads, fluidModelDir, ParakeetProvider } from './stt/parakeet';
 import { FLUID_ITEM_ID, LIVE_LANGUAGES_ITEM_ID } from './models/catalog';
 import { SpeechEngineSwitch } from './stt/engine-switch';
+import { AirpodsGestures } from './airpods';
 import { applyReplacements } from '../shared/dictionary';
 import { hotkeyName } from '../shared/platform-words';
 import { spellLikeDictionary } from '../shared/voice-score';
@@ -730,6 +731,13 @@ app.whenReady().then(async () => {
     // language or model can change which live engine fits (Nemotron is English only), so those restart it too.
     if (s.language !== prev.language || s.livePreviewOtherLanguages !== prev.livePreviewOtherLanguages) void activeLive.restart(true);
     else if (s.vocabulary.join('\n') !== prev.vocabulary.join('\n') || s.whisperModel !== prev.whisperModel) void activeLive.restart();
+  });
+
+  // ---- AirPods gestures (Mac only, off by default; perf/airpods-mac): jaw starts, nod pastes, shake scraps ----
+  const airpods = new AirpodsGestures({ helper, dictation, enabled: () => store.get().airpodsGestures });
+  helper.on('ready', () => airpods.apply(true));
+  store.on('change', (s, prev) => {
+    if (s.airpodsGestures !== prev.airpodsGestures) airpods.apply();
   });
 
   helper.on('ready', (version, elevated) => {
