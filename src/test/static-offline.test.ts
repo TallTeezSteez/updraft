@@ -31,7 +31,7 @@ test('the main window loads nothing from the network', () => {
   const files = [
     path.join(root, 'static', 'app.html'),
     path.join(root, 'static', 'app.css'),
-    // The shared theme (theme/, a copy of the Drift repo's master) loads before app.css.
+    // The shared theme (theme/, a copy of the app-team repo's master) loads before app.css.
     ...readdirSync(path.join(root, 'theme')).filter((f) => /\.(css|js)$/.test(f)).map((f) => path.join(root, 'theme', f)),
     ...jsFiles(path.join(root, 'dist', 'renderer', 'app')),
     ...jsFiles(path.join(root, 'dist', 'renderer', 'shared')),
