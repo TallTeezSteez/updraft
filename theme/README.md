@@ -1,6 +1,6 @@
 # Theme
 
-> **This repo is the master copy.** Each app carries its own copy in a `theme/` folder. Change it here first, then copy it into the apps.
+> **The master copy is the `theme/` folder in the [app-team](https://github.com/TallTeezSteez/app-team) repo.** Each app carries its own copy in a `theme/` folder. Change the master first, then copy it into the apps.
 > MIT licensed: use it in your own app if you like it. The fonts are IBM Plex ([OFL](fonts/OFL.txt)), and Mocha and Latte are [Catppuccin](https://github.com/catppuccin/catppuccin) (MIT).
 
 **Version 2026-12-16** (see Changes at the bottom; each app's copy should show the same version).
@@ -201,10 +201,10 @@ Text in text boxes goes to 16 px in touch sizes, so an iPhone doesn't zoom in wh
 
 ## Changing the theme
 
-The master copy is this repo. Every app has a copy in its `theme/` folder.
+The master copy is the `theme/` folder in the app-team repo. Every app has a copy in its `theme/` folder.
 Any app's chat may change the theme, as long as it changes the master first, so all apps stay the same:
 
-1. **Change the master, in its own pull request** on this repo. Never fix the look in
+1. **Change the master, in its own pull request** on the app-team repo. Never fix the look in
    one app only.
 2. In the same pull request: add the new part or value to `tokens.css` / `components.css`, show it in
    `preview.html`, add it to `tokens.json` if it's a color or size, list it in the Parts list above, bump the
@@ -217,7 +217,7 @@ Any app's chat may change the theme, as long as it changes the master first, so 
    the owner first.
 6. After it merges, copy the whole folder into the app you're working on. Other apps pick it up the next time
    they sync (ask for "sync the theme to all apps").
-7. Can't reach this repo? Make the change in the app's copy, note it in the app's pull request as
+7. Can't reach the app-team repo? Make the change in the app's copy, note it in the app's pull request as
    "theme change to send back", and tell the owner so it gets added to the master.
 
 ## Changes

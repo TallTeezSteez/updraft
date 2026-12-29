@@ -38,7 +38,7 @@ Anything sent to Claude is text, needs the owner's own key, and is off until he 
 - Check a new speech model's license before it ships, and write it in `docs/`. Downloads are checked by SHA-256: update the hash with the download.
 
 ## The code
-- **Look:** `theme/` is a copy of https://github.com/TallTeezSteez/theme. Never edit it here: change it there, then copy the folder back. `static/app.css` is
+- **Look:** `theme/` is a copy of the `theme/` folder in https://github.com/TallTeezSteez/app-team. Never edit it here: change it there, then copy the folder back. `static/app.css` is
   only Updraft's own parts, built from the theme's variables: no color, corner or shadow by hand. Pop-ups are `<ud-modal>` (`src/app/modal.ts`). The
   pill and live preview are on the dictation path and keep their own styles.
 - Before every commit: `npm run typecheck`, `npm run lint`, `npm test`. `npm run knip` finds unused files and exports. Shared modules import each
