@@ -1,6 +1,15 @@
 # Updraft
 
-Hold a key, talk, let go. Your words appear wherever your cursor is.
+Updraft turns speech into text on your computer and pastes it wherever you are typing.
+
+- Hold a key to speak and release it to paste your words.
+- Double-tap the shortcut to dictate without holding it.
+- See the words appear while you speak.
+- Teach the app terms you use often.
+
+![Updraft with sample data](docs/showcase/1.jpg)
+
+## Get started
 
 - **Download for Windows:** [Updraft-Setup.exe](https://github.com/TallTeezSteez/updraft/releases/latest/download/Updraft-Setup.exe). If Windows says "Windows protected your PC", click **More info**, then **Run anyway**. After that it updates itself.
 - **Your voice stays on your computer.** Speech is turned into text on your PC, with no account and no subscription.
